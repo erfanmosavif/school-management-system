@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت کلاس‌ها | پنل مدیریت مدرسه</title>
+    <link rel="stylesheet" href="../../css/components.css">
+
+    <style>
+        :root {
+            --cream: #EFE8DD;
+            --teal: #76ABAE;
+            --navy: #173746;
+            --charcoal: #303841;
+            --orange: #FF5722;
+            --white: #FFFFFF;
+            --muted: #84919B;
+            --border: #E9EDF0;
+            --shadow: 0 8px 28px rgba(23, 55, 70, .06);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background: #F6F7F9;
+            color: var(--charcoal);
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        .classes-page {
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .heading-title h1 {
+            font-size: 25px;
+            color: var(--navy);
+            margin: 0 0 8px;
+            font-weight: 900;
+        }
+
+        .heading-title p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .primary-btn {
+            border: none;
+            background: var(--orange);
+            color: white;
+            border-radius: 12px;
+            padding: 12px 19px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(255,87,34,.18);
+            transition: .25s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 20px rgba(255,87,34,.25);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .icon-blue { background: #E8F2F6; color: #36718A; }
+        .icon-teal { background: #E5F3F1; color: #4C9993; }
+        .icon-orange { background: #FFF0E9; color: var(--orange); }
+        .icon-purple { background: #F0EDFA; color: #8270B8; }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: 900;
+            color: var(--navy);
+            margin-top: 6px;
+        }
+
+        .stat-note {
+            font-size: 11px;
+            color: #7C9995;
+            margin-top: 7px;
+        }
+
+        .main-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            margin-bottom: 23px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 19px;
+        }
+
+        .filter-input {
+            min-width: 190px;
+            flex: 1;
+            border: 1px solid var(--border);
+            background: #FAFBFC;
+            border-radius: 11px;
+            padding: 11px 13px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            color: var(--charcoal);
+        }
+
+        .filter-input:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(118,171,174,.12);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+
+        th {
+            background: #F5F8F9;
+            color: #74828C;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 15px 12px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #F0F2F4;
+            font-size: 12px;
+            color: var(--charcoal);
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: #FAFCFC;
+        }
+
+        .class-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .class-avatar {
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
+            background: #E8F2F6;
+            display: grid;
+            place-items: center;
+            color: var(--navy);
+            font-size: 17px;
+        }
+
+        .class-name strong {
+            display: block;
+            color: var(--navy);
+            font-size: 12px;
+        }
+
+        .class-name small {
+            color: var(--muted);
+            font-size: 10px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .status {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 6px 11px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .status-active {
+            color: #398477;
+            background: #E8F5F1;
+        }
+
+        .status-full {
+            color: #C56C30;
+            background: #FFF2E7;
+        }
+
+        .progress-box {
+            width: 105px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            height: 6px;
+            background: #EDF0F2;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: var(--teal);
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .action-btn {
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            width: 31px;
+            height: 31px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .action-btn:hover {
+            background: #EAF3F4;
+            border-color: var(--teal);
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .overview-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 17px 0;
+        }
+
+        .overview-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            background: #EDF5F5;
+            display: grid;
+            place-items: center;
+            color: var(--navy);
+            font-size: 17px;
+        }
+
+        .overview-text {
+            flex: 1;
+        }
+
+        .overview-text strong {
+            display: block;
+            font-size: 12px;
+            color: var(--navy);
+        }
+
+        .overview-text small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .overview-count {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 28px;
+            color: var(--muted);
+            font-size: 13px;
+            display: none;
+        }
+
+        @media(max-width: 1050px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media(max-width: 650px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .stat-card { padding: 14px; }
+            .stat-number { font-size: 22px; }
+            .main-card { padding: 15px; }
+            .bottom-grid { grid-template-columns: 1fr; }
+            .heading-title h1 { font-size: 21px; }
+            .primary-btn { width: 100%; }
+        }
+
+        @media(max-width: 380px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body data-role="admin" data-page="classes">
+
+    <main class="classes-page">
+
+        <div class="page-heading">
+            <div class="heading-title">
+                <h1>مدیریت کلاس‌ها 🏫</h1>
+                <p>مدیریت کلاس‌ها، ظرفیت‌ها، پایه‌های تحصیلی و معلمان مدرسه</p>
+            </div>
+            <button class="primary-btn">＋ ایجاد کلاس جدید</button>
+        </div>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">تعداد کل کلاس‌ها</span>
+                    <div class="stat-icon icon-blue">🏫</div>
+                </div>
+                <div class="stat-number">۲۴</div>
+                <div class="stat-note">● کلاس‌های تعریف‌شده مدرسه</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">دانش‌آموزان مشغول تحصیل</span>
+                    <div class="stat-icon icon-teal">👨‍🎓</div>
+                </div>
+                <div class="stat-number">۶۸۴</div>
+                <div class="stat-note">● در تمام پایه‌های تحصیلی</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">معلمان مدرسه</span>
+                    <div class="stat-icon icon-orange">👨‍🏫</div>
+                </div>
+                <div class="stat-number">۳۶</div>
+                <div class="stat-note">● مسئول تدریس کلاس‌ها</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">کلاس‌های تکمیل ظرفیت</span>
+                    <div class="stat-icon icon-purple">📊</div>
+                </div>
+                <div class="stat-number">۵</div>
+                <div class="stat-note">● ظرفیت این کلاس‌ها پر شده است</div>
+            </div>
+
+        </section>
+
+        <section class="main-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>📚 فهرست کلاس‌های مدرسه</h2>
+                    <div class="section-subtitle">مشاهده و بررسی اطلاعات تمام کلاس‌ها</div>
+                </div>
+                <span class="status status-active">سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span>
+            </div>
+
+            <div class="filters">
+                <input class="filter-input" id="searchClass"
+                       type="text" placeholder="🔍 جستجوی نام کلاس یا معلم...">
+
+                <select class="filter-input" id="gradeFilter">
+                    <option value="">تمام پایه‌ها</option>
+                    <option value="هفتم">هفتم</option>
+                    <option value="هشتم">هشتم</option>
+                    <option value="نهم">نهم</option>
+                    <option value="دهم">دهم</option>
+                    <option value="یازدهم">یازدهم</option>
+                    <option value="دوازدهم">دوازدهم</option>
+                </select>
+
+                <select class="filter-input" id="statusFilter">
+                    <option value="">تمام وضعیت‌ها</option>
+                    <option value="active">در حال فعالیت</option>
+                    <option value="full">تکمیل ظرفیت</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>نام کلاس</th>
+                            <th>پایه تحصیلی</th>
+                            <th>معلم مسئول</th>
+                            <th>تعداد دانش‌آموز</th>
+                            <th>ظرفیت کلاس</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="classesTable">
+
+                        <tr data-grade="هفتم" data-status="active">
+                            <td>
+                                <div class="class-name">
+                                    <div class="class-avatar">📘</div>
+                                    <div><strong>کلاس هفتم الف</strong><small>کد کلاس: CL-701</small></div>
+                                </div>
+                            </td>
+                            <td>هفتم</td>
+                            <td>علی محمدی</td>
+                            <td>۲۵ نفر</td>
+                            <td>
+                                <div class="progress-box">
+                                    <div class="progress-info"><span>۲۵ از ۳۰</span><span>۸۳٪</span></div>
+                                    <div class="progress-track"><div class="progress-fill" style="width:83%"></div></div>
+                                </div>
+                            </td>
+                            <td><span class="status status-active">فعال</span></td>
+                            <td><div class="actions"><button class="action-btn" title="مشاهده">👁</button><button class="action-btn" title="ویرایش">✏️</button></div></td>
+                        </tr>
+
+                        <tr data-grade="هفتم" data-status="full">
+                            <td>
+                                <div class="class-name">
+                                    <div class="class-avatar">📗</div>
+                                    <div><strong>کلاس هفتم ب</strong><small>کد کلاس: CL-702</small></div>
+                                </div>
+                            </td>
+                            <td>هفتم</td>
+                            <td>مریم رضایی</td>
+                            <td>۳۰ نفر</td>
+                            <td>
+                                <div class="progress-box">
+                                    <div class="progress-info"><span>۳۰ از ۳۰</span><span>۱۰۰٪</span></div>
+                                    <div class="progress-track"><div class="progress-fill" style="width:100%;background:#FF5722"></div></div>
+                                </div>
+                            </td>
+                            <td><span class="status status-full">تکمیل ظرفیت</span></td>
+                            <td><div class="actions"><button class="action-btn" title="مشاهده">👁</button><button class="action-btn" title="ویرایش">✏️</button></div></td>
+                        </tr>
+
+                        <tr data-grade="هشتم" data-status="active">
+                            <td>
+                                <div class="class-name">
+                                    <div class="class-avatar">📙</div>
+                                    <div><strong>کلاس هشتم الف</strong><small>کد کلاس: CL-801</small></div>
+                                </div>
+                            </td>
+                            <td>هشتم</td>
+                            <td>رضا احمدی</td>
+                            <td>۲۷ نفر</td>
+                            <td>
+                                <div class="progress-box">
+                                    <div class="progress-info"><span>۲۷ از ۳۰</span><span>۹۰٪</span></div>
+                                    <div class="progress-track"><div class="progress-fill" style="width:90%"></div></div>
+                                </div>
+                            </td>
+                            <td><span class="status status-active">فعال</span></td>
+                            <td><div class="actions"><button class="action-btn" title="مشاهده">👁</button><button class="action-btn" title="ویرایش">✏️</button></div></td>
+                        </tr>
+
+                        <tr data-grade="نهم" data-status="active">
+                            <td>
+                                <div class="class-name">
+                                    <div class="class-avatar">📕</div>
+                                    <div><strong>کلاس نهم الف</strong><small>کد کلاس: CL-901</small></div>
+                                </div>
+                            </td>
+                            <td>نهم</td>
+                            <td>سارا کریمی</td>
+                            <td>۲۲ نفر</td>
+                            <td>
+                                <div class="progress-box">
+                                    <div class="progress-info"><span>۲۲ از ۳۰</span><span>۷۳٪</span></div>
+                                    <div class="progress-track"><div class="progress-fill" style="width:73%"></div></div>
+                                </div>
+                            </td>
+                            <td><span class="status status-active">فعال</span></td>
+                            <td><div class="actions"><button class="action-btn" title="مشاهده">👁</button><button class="action-btn" title="ویرایش">✏️</button></div></td>
+                        </tr>
+
+                        <tr data-grade="دهم" data-status="full">
+                            <td>
+                                <div class="class-name">
+                                    <div class="class-avatar">📘</div>
+                                    <div><strong>کلاس دهم تجربی</strong><small>کد کلاس: CL-1001</small></div>
+                                </div>
+                            </td>
+                            <td>دهم</td>
+                            <td>محمد حسینی</td>
+                            <td>۳۰ نفر</td>
+                            <td>
+                                <div class="progress-box">
+                                    <div class="progress-info"><span>۳۰ از ۳۰</span><span>۱۰۰٪</span></div>
+                                    <div class="progress-track"><div class="progress-fill" style="width:100%;background:#FF5722"></div></div>
+                                </div>
+                            </td>
+                            <td><span class="status status-full">تکمیل ظرفیت</span></td>
+                            <td><div class="actions"><button class="action-btn" title="مشاهده">👁</button><button class="action-btn" title="ویرایش">✏️</button></div></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+                <div class="empty-message" id="emptyMessage">
+                    هیچ کلاسی با مشخصات جستجو شده پیدا نشد.
+                </div>
+            </div>
+        </section>
+
+        <section class="bottom-grid">
+
+            <div class="main-card">
+                <div class="section-header">
+                    <div>
+                        <h2>🎓 توزیع کلاس‌ها بر اساس پایه</h2>
+                        <div class="section-subtitle">تعداد کلاس‌های تعریف‌شده در هر پایه</div>
+                    </div>
+                </div>
+
+                <div class="overview-item">
+                    <div class="overview-icon">📘</div>
+                    <div class="overview-text"><strong>پایه هفتم</strong><small>۴ کلاس فعال</small></div>
+                    <div class="overview-count">۴</div>
+                </div>
+
+                <div class="overview-item">
+                    <div class="overview-icon">📗</div>
+                    <div class="overview-text"><strong>پایه هشتم</strong><small>۴ کلاس فعال</small></div>
+                    <div class="overview-count">۴</div>
+                </div>
+
+                <div class="overview-item">
+                    <div class="overview-icon">📙</div>
+                    <div class="overview-text"><strong>پایه نهم</strong><small>۴ کلاس فعال</small></div>
+                    <div class="overview-count">۴</div>
+                </div>
+
+                <div class="overview-item">
+                    <div class="overview-icon">📕</div>
+                    <div class="overview-text"><strong>پایه دهم تا دوازدهم</strong><small>۱۲ کلاس فعال</small></div>
+                    <div class="overview-count">۱۲</div>
+                </div>
+            </div>
+
+            <div class="main-card">
+                <div class="section-header">
+                    <div>
+                        <h2>✨ نکات مدیریتی</h2>
+                        <div class="section-subtitle">خلاصه‌ای از وضعیت کلاس‌های مدرسه</div>
+                    </div>
+                </div>
+
+                <div class="overview-item">
+                    <div class="overview-icon">✅</div>
+                    <div class="overview-text"><strong>کلاس‌های فعال</strong><small>بیشتر کلاس‌ها در حال برگزاری هستند</small></div>
+                </div>
+
+                <div class="overview-item">
+                    <div class="overview-icon">⚠️</div>
+                    <div class="overview-text"><strong>ظرفیت تکمیل‌شده</strong><small>پیش از ثبت‌نام جدید ظرفیت بررسی شود</small></div>
+                </div>
+
+                <div class="overview-item">
+                    <div class="overview-icon">👨‍🏫</div>
+                    <div class="overview-text"><strong>تخصیص معلمان</strong><small>مسئولیت هر کلاس مشخص شده است</small></div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../../js/shared/menus.js"></script>
+    <script src="../../js/shared/layout.js"></script>
+
+</body>
+</html>

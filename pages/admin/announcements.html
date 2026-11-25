@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اطلاعیه‌ها | پنل مدیریت مدرسه</title>
+    <link rel="stylesheet" href="../../css/components.css">
+
+    <style>
+        :root {
+            --cream: #EFE8DD;
+            --teal: #76ABAE;
+            --navy: #173746;
+            --charcoal: #303841;
+            --orange: #FF5722;
+            --muted: #84919B;
+            --border: #E9EDF0;
+            --shadow: 0 8px 28px rgba(23,55,70,.06);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background: #F6F7F9;
+            color: var(--charcoal);
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        .announcements-page {
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: var(--navy);
+            font-size: 25px;
+            font-weight: 900;
+            margin: 0 0 8px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .primary-btn {
+            border: none;
+            border-radius: 12px;
+            background: var(--orange);
+            color: white;
+            padding: 12px 19px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(255,87,34,.18);
+            transition: .25s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 20px rgba(255,87,34,.25);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 17px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: .25s;
+        }
+
+        .stat-card:hover { transform: translateY(-4px); }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .icon-blue { background: #E8F2F6; }
+        .icon-teal { background: #E5F3F1; }
+        .icon-orange { background: #FFF0E9; }
+        .icon-purple { background: #F0EDFA; }
+
+        .stat-number {
+            color: var(--navy);
+            font-size: 27px;
+            font-weight: 900;
+        }
+
+        .stat-note {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 6px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(280px, .85fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 6px 0 0;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-input {
+            flex: 1;
+            min-width: 150px;
+            border: 1px solid var(--border);
+            background: #FAFBFC;
+            border-radius: 11px;
+            padding: 11px 13px;
+            font-family: inherit;
+            font-size: 12px;
+            color: var(--charcoal);
+            outline: none;
+        }
+
+        .filter-input:focus,
+        .form-input:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(118,171,174,.12);
+        }
+
+        .announcement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .announcement-item {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 17px;
+            transition: .25s;
+        }
+
+        .announcement-item:hover {
+            border-color: #C7DEDF;
+            box-shadow: 0 5px 18px rgba(23,55,70,.05);
+            transform: translateY(-2px);
+        }
+
+        .announcement-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .announcement-icon {
+            flex-shrink: 0;
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            background: #EAF3F4;
+        }
+
+        .announcement-info { flex: 1; }
+
+        .announcement-info h3 {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 900;
+            margin: 3px 0 7px;
+        }
+
+        .announcement-info p {
+            color: #7E8992;
+            font-size: 11px;
+            line-height: 2;
+            margin: 0;
+        }
+
+        .announcement-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #F0F2F4;
+        }
+
+        .meta-item {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .badge-important {
+            background: #FFF0E9;
+            color: #D76A38;
+        }
+
+        .badge-normal {
+            background: #EAF4F2;
+            color: #4D9285;
+        }
+
+        .badge-event {
+            background: #F0EDFA;
+            color: #8170B2;
+        }
+
+        .badge-draft {
+            background: #F0F2F4;
+            color: #75828D;
+        }
+
+        .announcement-actions {
+            display: flex;
+            gap: 7px;
+            margin-right: auto;
+        }
+
+        .action-btn {
+            width: 31px;
+            height: 31px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .action-btn:hover {
+            background: #EDF5F5;
+            border-color: var(--teal);
+        }
+
+        .form-input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #FAFBFC;
+            padding: 12px 13px;
+            font-family: inherit;
+            font-size: 12px;
+            color: var(--charcoal);
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-group { margin-bottom: 15px; }
+
+        .form-group label {
+            display: block;
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 2;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 16px 0;
+            color: var(--charcoal);
+            font-size: 11px;
+        }
+
+        .checkbox-row input {
+            accent-color: var(--orange);
+            width: 16px;
+            height: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 11px;
+            padding: 13px;
+            background: var(--navy);
+            color: white;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .submit-btn:hover { background: var(--teal); }
+
+        .notice-box {
+            background: #F0F6F6;
+            border: 1px solid #DCEBEC;
+            color: #537A7D;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px;
+            display: none;
+        }
+
+        @media(max-width:1050px) {
+            .stats-grid { grid-template-columns: repeat(2,1fr); }
+            .content-grid { grid-template-columns: 1fr; }
+        }
+
+        @media(max-width:650px) {
+            .page-heading h1 { font-size: 21px; }
+            .primary-btn { width: 100%; }
+            .panel-card { padding: 15px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        @media(max-width:380px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body data-role="admin" data-page="announcements">
+
+    <main class="announcements-page">
+
+        <div class="page-heading">
+            <div>
+                <h1>اطلاعیه‌ها و اخبار 📢</h1>
+                <p>مدیریت اخبار مدرسه و اطلاع‌رسانی به دانش‌آموزان و اولیا</p>
+            </div>
+            <button class="primary-btn">＋ انتشار اطلاعیه جدید</button>
+        </div>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">کل اطلاعیه‌ها</span>
+                    <div class="stat-icon icon-blue">📢</div>
+                </div>
+                <div class="stat-number">۴۸</div>
+                <div class="stat-note">تمام اطلاعیه‌های ثبت‌شده</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">اطلاعیه‌های منتشرشده</span>
+                    <div class="stat-icon icon-teal">✅</div>
+                </div>
+                <div class="stat-number">۳۶</div>
+                <div class="stat-note">قابل مشاهده برای مخاطبان</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">اطلاعیه‌های مهم</span>
+                    <div class="stat-icon icon-orange">⭐</div>
+                </div>
+                <div class="stat-number">۸</div>
+                <div class="stat-note">دارای اولویت اطلاع‌رسانی</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">پیش‌نویس‌ها</span>
+                    <div class="stat-icon icon-purple">📝</div>
+                </div>
+                <div class="stat-number">۴</div>
+                <div class="stat-note">منتظر انتشار نهایی</div>
+            </div>
+
+        </section>
+
+        <div class="content-grid">
+
+            <section class="panel-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>📋 آخرین اطلاعیه‌های مدرسه</h2>
+                        <p>مشاهده و مدیریت اطلاعیه‌های ثبت‌شده</p>
+                    </div>
+                    <span class="badge badge-normal">سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span>
+                </div>
+
+                <div class="filters">
+                    <input type="text" class="filter-input"
+                           id="searchAnnouncement"
+                           placeholder="🔍 جستجو در اطلاعیه‌ها...">
+
+                    <select class="filter-input" id="categoryFilter">
+                        <option value="">تمام دسته‌بندی‌ها</option>
+                        <option value="important">مهم</option>
+                        <option value="normal">عمومی</option>
+                        <option value="event">مناسبت‌ها</option>
+                    </select>
+                </div>
+
+                <div class="announcement-list" id="announcementList">
+
+                    <article class="announcement-item" data-category="important">
+                        <div class="announcement-top">
+                            <div class="announcement-icon">⚠️</div>
+                            <div class="announcement-info">
+                                <h3>اطلاعیه مهم درباره امتحانات پایان ترم</h3>
+                                <p>دانش‌آموزان عزیز، برنامه امتحانات پایان ترم در سامانه قرار گرفته است. لطفاً برای اطلاع از تاریخ و ساعت آزمون‌ها، برنامه امتحانی خود را بررسی کنید.</p>
+                            </div>
+                        </div>
+                        <div class="announcement-meta">
+                            <span class="badge badge-important">مهم</span>
+                            <span class="meta-item">📅 ۱۴۰۵/۰۹/۰۵</span>
+                            <span class="meta-item">👥 دانش‌آموزان و اولیا</span>
+                            <div class="announcement-actions">
+                                <button class="action-btn" title="مشاهده">👁</button>
+                                <button class="action-btn" title="ویرایش">✏️</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="announcement-item" data-category="event">
+                        <div class="announcement-top">
+                            <div class="announcement-icon">🎉</div>
+                            <div class="announcement-info">
+                                <h3>برگزاری جشن روز دانش‌آموز</h3>
+                                <p>به اطلاع دانش‌آموزان می‌رسانیم مراسم روز دانش‌آموز روز سه‌شنبه در سالن اجتماعات مدرسه برگزار خواهد شد.</p>
+                            </div>
+                        </div>
+                        <div class="announcement-meta">
+                            <span class="badge badge-event">مناسبت‌ها</span>
+                            <span class="meta-item">📅 ۱۴۰۵/۰۸/۱۳</span>
+                            <span class="meta-item">👥 تمام دانش‌آموزان</span>
+                            <div class="announcement-actions">
+                                <button class="action-btn" title="مشاهده">👁</button>
+                                <button class="action-btn" title="ویرایش">✏️</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="announcement-item" data-category="normal">
+                        <div class="announcement-top">
+                            <div class="announcement-icon">📚</div>
+                            <div class="announcement-info">
+                                <h3>شروع ثبت‌نام کلاس‌های فوق برنامه</h3>
+                                <p>ثبت‌نام کلاس‌های فوق برنامه شامل زبان انگلیسی، رباتیک و مهارت‌های رایانه‌ای آغاز شده است. برای ثبت‌نام به دفتر مدرسه مراجعه کنید.</p>
+                            </div>
+                        </div>
+                        <div class="announcement-meta">
+                            <span class="badge badge-normal">عمومی</span>
+                            <span class="meta-item">📅 ۱۴۰۵/۰۸/۱۰</span>
+                            <span class="meta-item">👥 دانش‌آموزان و اولیا</span>
+                            <div class="announcement-actions">
+                                <button class="action-btn" title="مشاهده">👁</button>
+                                <button class="action-btn" title="ویرایش">✏️</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="announcement-item" data-category="important">
+                        <div class="announcement-top">
+                            <div class="announcement-icon">📌</div>
+                            <div class="announcement-info">
+                                <h3>یادآوری پرداخت هزینه اردو</h3>
+                                <p>اولیای گرامی لطفاً تا پایان هفته نسبت به تکمیل مراحل ثبت‌نام و پرداخت هزینه اردوی علمی اقدام فرمایید.</p>
+                            </div>
+                        </div>
+                        <div class="announcement-meta">
+                            <span class="badge badge-important">مهم</span>
+                            <span class="meta-item">📅 ۱۴۰۵/۰۸/۰۷</span>
+                            <span class="meta-item">👥 اولیا</span>
+                            <div class="announcement-actions">
+                                <button class="action-btn" title="مشاهده">👁</button>
+                                <button class="action-btn" title="ویرایش">✏️</button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="empty-message" id="emptyMessage">
+                    اطلاعیه‌ای با این مشخصات پیدا نشد.
+                </div>
+
+            </section>
+
+            <aside>
+
+                <section class="panel-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>✍️ انتشار اطلاعیه جدید</h2>
+                            <p>اطلاعات اطلاعیه جدید را وارد کنید</p>
+                        </div>
+                    </div>
+
+                    <form id="announcementForm">
+
+                        <div class="form-group">
+                            <label for="noticeTitle">عنوان اطلاعیه</label>
+                            <input id="noticeTitle" class="form-input"
+                                   type="text" placeholder="عنوان اطلاعیه را وارد کنید" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="noticeCategory">دسته‌بندی</label>
+                            <select id="noticeCategory" class="form-input" required>
+                                <option value="normal">اطلاعیه عمومی</option>
+                                <option value="important">اطلاعیه مهم</option>
+                                <option value="event">مناسبت‌ها و رویدادها</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="noticeAudience">مخاطبان</label>
+                            <select id="noticeAudience" class="form-input">
+                                <option>تمام کاربران</option>
+                                <option>دانش‌آموزان</option>
+                                <option>اولیا</option>
+                                <option>معلمان</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="noticeText">متن اطلاعیه</label>
+                            <textarea id="noticeText" class="form-input"
+                                      placeholder="متن اطلاعیه را اینجا بنویسید..." required></textarea>
+                        </div>
+
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="importantNotice">
+                            نمایش به عنوان اطلاعیه ویژه
+                        </label>
+
+                        <button type="submit" class="submit-btn">
+                            📢 ثبت و انتشار اطلاعیه
+                        </button>
+
+                    </form>
+                </section>
+
+                <section class="panel-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>💡 راهنمای اطلاع‌رسانی</h2>
+                            <p>نکات مهم برای انتشار اطلاعیه</p>
+                        </div>
+                    </div>
+
+                    <div class="notice-box">
+                        <strong>۱. عنوان واضح انتخاب کنید.</strong><br>
+                        موضوع اطلاعیه را کوتاه و مشخص بنویسید.
+                        <br><br>
+                        <strong>۲. مخاطبان را مشخص کنید.</strong><br>
+                        اطلاعیه باید برای افراد مرتبط ارسال شود.
+                        <br><br>
+                        <strong>۳. اطلاعیه‌های مهم را مشخص کنید.</strong><br>
+                        موارد فوری را با اولویت بالاتر منتشر کنید.
+                    </div>
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script>
+        const searchInput = document.getElementById("searchAnnouncement");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const announcementItems = document.querySelectorAll(".announcement-item");
+        const emptyMessage = document.getElementById("emptyMessage");
+
+        function filterAnnouncements() {
+            const search = searchInput.value.trim().toLowerCase();
+            const category = categoryFilter.value;
+            let visibleCount = 0;
+
+            announcementItems.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                const matchesSearch = text.includes(search);
+                const matchesCategory = !category || item.dataset.category === category;
+
+                if (matchesSearch && matchesCategory) {
+                    item.style.display = "";
+                    visibleCount++;
+                } else {
+                    item.style.display = "none";
+                }
+            });
+
+            emptyMessage.style.display = visibleCount === 0 ? "block" : "none";
+        }
+
+        searchInput.addEventListener("input", filterAnnouncements);
+        categoryFilter.addEventListener("change", filterAnnouncements);
+
+        document.getElementById("announcementForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const title = document.getElementById("noticeTitle").value.trim();
+            const text = document.getElementById("noticeText").value.trim();
+            const category = document.getElementById("noticeCategory").value;
+            const audience = document.getElementById("noticeAudience").value;
+            const important = document.getElementById("importantNotice").checked;
+
+            if (!title || !text) return;
+
+            const categoryNames = {
+                important: "مهم",
+                normal: "عمومی",
+                event: "مناسبت‌ها"
+            };
+
+            const icons = {
+                important: "⚠️",
+                normal: "📢",
+                event: "🎉"
+            };
+
+            const item = document.createElement("article");
+            item.className = "announcement-item";
+            item.dataset.category = category;
+
+            const badgeClass = category === "important" ? "badge-important" :
+                               category === "event" ? "badge-event" : "badge-normal";
+
+            item.innerHTML = `
+                <div class="announcement-top">
+                    <div class="announcement-icon">${icons[category]}</div>
+                    <div class="announcement-info">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+                <div class="announcement-meta">
+                    <span class="badge ${badgeClass}">${categoryNames[category]}</span>
+                    <span class="meta-item">📅 ${new Intl.DateTimeFormat("fa-IR").format(new Date())}</span>
+                    <span class="meta-item">👥 ${audience}</span>
+                    ${important ? '<span class="badge badge-important">ویژه</span>' : ''}
+                </div>
+            `;
+
+            item.querySelector("h3").textContent = title;
+            item.querySelector("p").textContent = text;
+
+            document.getElementById("announcementList").prepend(item);
+
+            this.reset();
+            filterAnnouncements();
+            alert("اطلاعیه به فهرست نمایشی اضافه شد.");
+        });
+    </script>
+
+    <script src="../../js/shared/menus.js"></script>
+    <script src="../../js/shared/layout.js"></script>
+
+</body>
+</html>

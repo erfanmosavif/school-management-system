@@ -1,0 +1,1165 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروفایل مدرسه | پنل مدیریت</title>
+    <link rel="stylesheet" href="../../css/components.css">
+
+    <style>
+        :root {
+            --cream: #EFE8DD;
+            --teal: #76ABAE;
+            --navy: #173746;
+            --charcoal: #303841;
+            --orange: #FF5722;
+            --muted: #84919B;
+            --border: #E9EDF0;
+            --shadow: 0 8px 30px rgba(23,55,70,.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5F7F9;
+            color: var(--charcoal);
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        .profile-page {
+            width: 100%;
+            max-width: 1500px;
+            margin: auto;
+            min-width: 0;
+        }
+
+        .profile-page svg {
+            width: 21px;
+            height: 21px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            color: var(--navy);
+            font-size: 25px;
+            font-weight: 900;
+            margin: 0 0 8px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+            line-height: 2;
+        }
+
+        .edit-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: var(--orange);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 19px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(255,87,34,.17);
+            transition: .25s;
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 20px rgba(255,87,34,.25);
+        }
+
+        /* HERO */
+
+        .school-hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+            border-radius: 22px;
+            padding: 30px;
+            background: linear-gradient(120deg, #173746, #244F60);
+            color: white;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 35px rgba(23,55,70,.13);
+        }
+
+        .school-hero::before {
+            content: "";
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 50%;
+            left: -90px;
+            top: -180px;
+            box-shadow:
+                0 0 0 35px rgba(255,255,255,.025),
+                0 0 0 70px rgba(255,255,255,.02);
+            pointer-events: none;
+        }
+
+        .school-hero::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(118,171,174,.13);
+            bottom: -100px;
+            right: 40%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 23px;
+            min-height: 160px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* کلاس اختصاصی برای لوگوی داخل بنر */
+        .school-hero-logo {
+            width: 105px;
+            height: 105px;
+            flex: 0 0 105px;
+            border-radius: 25px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .school-hero-logo svg {
+            width: 55px;
+            height: 55px;
+            stroke-width: 1.3;
+        }
+
+        .hero-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 10px;
+            color: #C8E4E4;
+            background: rgba(118,171,174,.17);
+            padding: 7px 11px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .hero-label svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .hero-info h2 {
+            font-size: 23px;
+            font-weight: 900;
+            margin: 0 0 9px;
+            line-height: 1.8;
+        }
+
+        .hero-info p {
+            color: #D2E0E5;
+            font-size: 12px;
+            margin: 0;
+            line-height: 2;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 15px;
+        }
+
+        .hero-tag {
+            border: 1px solid rgba(255,255,255,.18);
+            background: rgba(255,255,255,.07);
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 10px;
+            color: #EDF5F6;
+        }
+
+        .hero-status {
+            align-self: flex-start;
+            margin-right: auto;
+            background: rgba(91,190,151,.16);
+            color: #A9E5CC;
+            border: 1px solid rgba(91,190,151,.28);
+            padding: 8px 13px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #70D4A9;
+            border-radius: 50%;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0,1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 19px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            box-shadow: var(--shadow);
+            transition: .25s;
+            min-width: 0;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-icon {
+            width: 47px;
+            height: 47px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .blue {
+            background: #E8F2F6;
+            color: #477B96;
+        }
+
+        .teal {
+            background: #E5F3F1;
+            color: #4D958C;
+        }
+
+        .orange {
+            background: #FFF0E9;
+            color: #E27B4D;
+        }
+
+        .purple {
+            background: #F0EDFA;
+            color: #8572B5;
+        }
+
+        .stat-info {
+            min-width: 0;
+        }
+
+        .stat-info span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .stat-info strong {
+            display: block;
+            color: var(--navy);
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        /* MAIN GRID */
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.5fr) minmax(280px,.8fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .main-grid > div,
+        .main-grid > aside {
+            min-width: 0;
+        }
+
+        .panel-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            min-width: 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .section-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: #EDF5F5;
+            color: var(--teal);
+            border-radius: 11px;
+            flex-shrink: 0;
+        }
+
+        .section-icon svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .section-heading h3 {
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 10px;
+            margin: 5px 0 0;
+            line-height: 1.8;
+        }
+
+        .section-badge {
+            color: #4C9187;
+            background: #E8F5F1;
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-size: 9px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* INFORMATION */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 14px;
+        }
+
+        .info-item {
+            background: #FAFBFC;
+            border: 1px solid #F0F2F4;
+            border-radius: 12px;
+            padding: 14px;
+            min-width: 0;
+        }
+
+        .info-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 9px;
+        }
+
+        .info-label svg {
+            width: 15px;
+            height: 15px;
+            color: var(--teal);
+        }
+
+        .info-value {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+            line-height: 1.9;
+        }
+
+        /* MANAGER */
+
+        .manager-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            background: linear-gradient(110deg,#F0F6F6,#FAFCFC);
+            border: 1px solid #E4EEEE;
+            border-radius: 14px;
+            min-width: 0;
+        }
+
+        .manager-avatar {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            background: #DDEDEE;
+            color: var(--navy);
+            border-radius: 17px;
+            flex-shrink: 0;
+        }
+
+        .manager-avatar svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .manager-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .manager-info strong {
+            display: block;
+            color: var(--navy);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .manager-info span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .manager-tag {
+            background: white;
+            color: #4B9388;
+            border: 1px solid #DDECE8;
+            border-radius: 20px;
+            padding: 7px 10px;
+            font-size: 9px;
+            white-space: nowrap;
+        }
+
+        /* CONTACT */
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-icon {
+            width: 39px;
+            height: 39px;
+            background: #F0F5F6;
+            color: #548D91;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+        }
+
+        .contact-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .contact-text {
+            min-width: 0;
+        }
+
+        .contact-text small {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            margin-bottom: 5px;
+        }
+
+        .contact-text strong {
+            display: block;
+            color: var(--navy);
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        /* HOURS */
+
+        .hours-box {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 10px;
+        }
+
+        .hour-item {
+            padding: 13px;
+            background: #F8FAFB;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .hour-item span {
+            color: var(--muted);
+            font-size: 10px;
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .hour-item strong {
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        .week-days {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+        }
+
+        .day {
+            flex: 1;
+            min-width: 45px;
+            text-align: center;
+            background: #EDF4F4;
+            color: #507D81;
+            border-radius: 8px;
+            padding: 8px 3px;
+            font-size: 9px;
+        }
+
+        /* STATUS */
+
+        .status-card {
+            background: linear-gradient(135deg,#F0F7F4,#F8FBFA);
+            border: 1px solid #E2EEE9;
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .status-card-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .status-card-top svg {
+            color: #54A183;
+            width: 24px;
+            height: 24px;
+        }
+
+        .status-card-top strong {
+            color: #387E68;
+            font-size: 12px;
+        }
+
+        .status-card p {
+            color: #718E84;
+            font-size: 10px;
+            line-height: 2;
+            margin: 0;
+        }
+
+        /* NOTE */
+
+        .bottom-note {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: #FFF8F2;
+            border: 1px solid #F7E7D9;
+            border-radius: 13px;
+            padding: 14px;
+            color: #A87552;
+            font-size: 10px;
+            line-height: 2;
+            margin-top: 18px;
+        }
+
+        .bottom-note svg {
+            color: var(--orange);
+            width: 20px;
+            height: 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1050px) {
+            .stats-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:650px) {
+            .page-heading h1 {
+                font-size: 21px;
+            }
+
+            .edit-btn {
+                width: 100%;
+            }
+
+            .school-hero {
+                padding: 22px;
+            }
+
+            .hero-content {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .school-hero-logo {
+                width: 75px;
+                height: 75px;
+                flex-basis: 75px;
+                border-radius: 18px;
+            }
+
+            .school-hero-logo svg {
+                width: 42px;
+                height: 42px;
+            }
+
+            .hero-info {
+                flex: 1 1 calc(100% - 95px);
+            }
+
+            .hero-info h2 {
+                font-size: 18px;
+            }
+
+            .hero-status {
+                margin-right: 0;
+            }
+
+            .panel-card {
+                padding: 15px;
+            }
+
+            .manager-tag {
+                display: none;
+            }
+        }
+
+        @media(max-width:400px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-badge {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body data-role="admin" data-page="school-profile">
+
+    <main class="profile-page">
+
+        <div class="page-heading">
+            <div>
+                <h1>پروفایل مدرسه</h1>
+                <p>مشاهده و مدیریت اطلاعات هویتی، ارتباطی و اجرایی مدرسه</p>
+            </div>
+
+            <button class="edit-btn" type="button">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+                </svg>
+                ویرایش اطلاعات مدرسه
+            </button>
+        </div>
+
+        <section class="school-hero">
+            <div class="hero-content">
+
+                <div class="school-hero-logo">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3 3 7l9 4 9-4-9-4Z"/>
+                        <path d="M5 9v6c4 3 10 3 14 0V9"/>
+                        <path d="M21 7v7"/>
+                        <path d="M7 19h10"/>
+                        <path d="M12 12v7"/>
+                    </svg>
+                </div>
+
+                <div class="hero-info">
+                    <div class="hero-label">
+                        <svg viewBox="0 0 24 24">
+                            <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+                        </svg>
+                        پروفایل رسمی مدرسه
+                    </div>
+
+                    <h2>دبیرستان دانش و آینده</h2>
+                    <p>محیطی پویا برای یادگیری، رشد و ساختن آینده‌ای روشن</p>
+
+                    <div class="hero-tags">
+                        <span class="hero-tag">دوره متوسطه اول و دوم</span>
+                        <span class="hero-tag">دولتی</span>
+                        <span class="hero-tag">سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span>
+                    </div>
+                </div>
+
+                <div class="hero-status">
+                    <span class="status-dot"></span>
+                    فعال
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span>تعداد دانش‌آموزان</span>
+                    <strong>۶۸۴</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon teal">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3 2 8l10 5 10-5-10-5Z"/>
+                        <path d="M6 10v5c4 3 8 3 12 0v-5"/>
+                        <path d="M22 8v7"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span>تعداد معلمان</span>
+                    <strong>۳۶</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V7l8-4v18"/>
+                        <path d="M19 21V11l-6-4"/>
+                        <path d="M9 9v.01M9 13v.01M9 17v.01"/>
+                        <path d="M16 13v.01M16 17v.01"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span>تعداد کلاس‌ها</span>
+                    <strong>۲۴</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="17" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                        <path d="m9 16 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span>سال‌های فعالیت</span>
+                    <strong>۱۲</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="main-grid">
+
+            <div>
+
+                <!-- GENERAL INFORMATION -->
+
+                <section class="panel-card">
+
+                    <div class="section-heading">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 21h18"/>
+                                    <path d="M5 21V7l8-4v18"/>
+                                    <path d="M19 21V11l-6-4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>اطلاعات عمومی مدرسه</h3>
+                                <p>مشخصات اصلی و هویتی مجموعه آموزشی</p>
+                            </div>
+                        </div>
+                        <span class="section-badge">اطلاعات ثبت‌شده</span>
+                    </div>
+
+                    <div class="info-grid">
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/>
+                                    <path d="M8 7h8M8 11h8M8 15h3M3 21h18"/>
+                                </svg>
+                                نام مدرسه
+                            </div>
+                            <div class="info-value">دبیرستان دانش و آینده</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 3 2 8l10 5 10-5-10-5Z"/>
+                                    <path d="M6 10v5c4 3 8 3 12 0v-5"/>
+                                </svg>
+                                نوع مدرسه
+                            </div>
+                            <div class="info-value">دولتی</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="17" rx="2"/>
+                                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                                </svg>
+                                سال تأسیس
+                            </div>
+                            <div class="info-value">۱۳۹۳</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 3v18M3 12h18"/>
+                                    <circle cx="12" cy="12" r="9"/>
+                                </svg>
+                                مقطع تحصیلی
+                            </div>
+                            <div class="info-value">متوسطه اول و دوم</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 21V5l8-3 8 3v16"/>
+                                    <path d="M9 21v-5h6v5"/>
+                                </svg>
+                                کد مدرسه
+                            </div>
+                            <div class="info-value">۱۲۳۴۵۶۷۸</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2v20M2 12h20"/>
+                                    <circle cx="12" cy="12" r="9"/>
+                                </svg>
+                                منطقه آموزشی
+                            </div>
+                            <div class="info-value">منطقه ۲ آموزش و پرورش</div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- MANAGER -->
+
+                <section class="panel-card">
+
+                    <div class="section-heading">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>مدیریت مدرسه</h3>
+                                <p>مشخصات مدیر و مسئول اجرایی مجموعه</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="manager-card">
+                        <div class="manager-avatar">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M4 21a8 8 0 0 1 16 0"/>
+                            </svg>
+                        </div>
+                        <div class="manager-info">
+                            <strong>محمدرضا احمدی</strong>
+                            <span>مدیر مسئول مدرسه</span>
+                        </div>
+                        <span class="manager-tag">مدیر مدرسه</span>
+                    </div>
+
+                </section>
+
+                <!-- CONTACT -->
+
+                <section class="panel-card">
+
+                    <div class="section-heading">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72l.45 3a2 2 0 0 1-.57 1.7L7.1 10.3a16 16 0 0 0 6 6l1.88-1.88a2 2 0 0 1 1.7-.57l3 .45a2 2 0 0 1 1.72 1.62Z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>اطلاعات تماس</h3>
+                                <p>راه‌های ارتباطی با مدرسه</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-grid">
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72l.45 3"/>
+                                </svg>
+                                شماره تلفن
+                            </div>
+                            <div class="info-value">۰۲۱-۱۲۳۴۵۶۷۸</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                    <path d="m22 7-10 6L2 7"/>
+                                </svg>
+                                ایمیل
+                            </div>
+                            <div class="info-value">info@danesh-school.ir</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="2.5"/>
+                                </svg>
+                                شهر
+                            </div>
+                            <div class="info-value">تهران</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                                    <path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/>
+                                </svg>
+                                وب‌سایت
+                            </div>
+                            <div class="info-value">www.danesh-school.ir</div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- SIDEBAR INFORMATION -->
+
+            <aside>
+
+                <section class="panel-card">
+
+                    <div class="section-heading">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>وضعیت مدرسه</h3>
+                                <p>وضعیت فعالیت مجموعه آموزشی</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="status-card-top">
+                            <svg viewBox="0 0 24 24">
+                                <path d="m5 12 4 4L19 6"/>
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            <strong>مدرسه فعال است</strong>
+                        </div>
+                        <p>اطلاعات نمایشی مدرسه تکمیل شده و وضعیت فعالیت آن فعال ثبت شده است.</p>
+                    </div>
+
+                </section>
+
+                <section class="panel-card">
+
+                    <div class="section-heading">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>ساعات فعالیت</h3>
+                                <p>زمان شروع و پایان مدرسه</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hours-box">
+                        <div class="hour-item">
+                            <span>ساعت شروع</span>
+                            <strong>۰۷:۳۰</strong>
+                        </div>
+                        <div class="hour-item">
+                            <span>ساعت پایان</span>
+                            <strong>۱۴:۰۰</strong>
+                        </div>
+                    </div>
+
+                    <div class="week-days">
+                        <span class="day">شنبه</span>
+                        <span class="day">یکشنبه</span>
+                        <span class="day">دوشنبه</span>
+                        <span class="day">سه‌شنبه</span>
+                        <span class="day">چهارشنبه</span>
+                    </div>
+
+                </section>
+
+                <section class="panel-card">
+
+                    <div class="section-heading">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="17" rx="2"/>
+                                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                                    <path d="M8 14h2M14 14h2M8 17h2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>سال تحصیلی جاری</h3>
+                                <p>اطلاعات دوره آموزشی</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">سال تحصیلی</div>
+                        <div class="info-value">۱۴۰۵ - ۱۴۰۶</div>
+                    </div>
+
+                    <div class="info-item" style="margin-top:12px">
+                        <div class="info-label">وضعیت دوره</div>
+                        <div class="info-value" style="color:#4C9187">در حال برگزاری</div>
+                    </div>
+
+                </section>
+
+                <div class="bottom-note">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                    اطلاعات این صفحه نمونه هستند و برای نسخه نهایی باید با اطلاعات واقعی مدرسه جایگزین شوند.
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script src="../../js/shared/menus.js"></script>
+    <script src="../../js/shared/layout.js"></script>
+
+</body>
+</html>
