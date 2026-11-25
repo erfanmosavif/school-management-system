@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="پنل دانش‌آموز سامانه مدیریت مدرسه">
+    <title>پنل دانش‌آموز | سامانه مدیریت مدرسه</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i data-lucide="graduation-cap"></i></div>
+                <div>
+                    <h2>مدرسه من</h2>
+                    <span>سامانه مدیریت مدرسه</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">منوی اصلی</div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <i data-lucide="layout-dashboard"></i><span>داشبورد</span>
+                </a>
+                <a href="#" class="nav-link" data-page="profile">
+                    <i data-lucide="user-round"></i><span>پروفایل من</span>
+                </a>
+                <a href="#" class="nav-link" data-page="grades">
+                    <i data-lucide="chart-no-axes-column-increasing"></i><span>نمرات</span>
+                </a>
+                <a href="#" class="nav-link" data-page="schedule">
+                    <i data-lucide="calendar-days"></i><span>برنامه هفتگی</span>
+                </a>
+                <a href="#" class="nav-link" data-page="assignments">
+                    <i data-lucide="notebook-pen"></i><span>تکالیف</span>
+                </a>
+                <a href="#" class="nav-link" data-page="attendance">
+                    <i data-lucide="clipboard-check"></i><span>حضور و غیاب</span>
+                </a>
+                <a href="#" class="nav-link" data-page="exams">
+                    <i data-lucide="file-text"></i><span>امتحانات</span>
+                </a>
+                <a href="#" class="nav-link" data-page="announcements">
+                    <i data-lucide="megaphone"></i><span>اطلاعیه‌ها</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-link" data-page="settings">
+                    <i data-lucide="settings"></i><span>تنظیمات</span>
+                </a>
+                <a href="#" class="nav-link" data-page="help">
+                    <i data-lucide="circle-help"></i><span>راهنما و پشتیبانی</span>
+                </a>
+                <a href="#" class="nav-link logout" id="logoutBtn">
+                    <i data-lucide="log-out"></i><span>خروج از حساب</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-heading">
+                    <h1>داشبورد دانش‌آموز</h1>
+                    <p>به پنل دانش‌آموزی خود خوش آمدید.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button notification-btn" aria-label="اعلان‌ها">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="profile-summary">
+                        <div class="avatar">ش</div>
+                        <div>
+                            <strong>شیدا شیرنی</strong>
+                            <span>دانش‌آموز پایه دوازدهم</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section id="pageContent" class="page-content">
+
+                <section class="welcome-card">
+                    <div class="welcome-text">
+                        <span class="welcome-label">پنل دانش‌آموزی</span>
+                        <h2>سلام، شیدا عزیز! 👋</h2>
+                        <p>امروز فرصت تازه‌ای برای یادگیری و پیشرفت داری. با انرژی ادامه بده!</p>
+                        <button class="primary-button" data-page="schedule">
+                            مشاهده برنامه امروز
+                            <i data-lucide="arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="welcome-illustration">
+                        <i data-lucide="book-open-check"></i>
+                    </div>
+                </section>
+
+                <section class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-icon turquoise"><i data-lucide="graduation-cap"></i></div>
+                        <div>
+                            <span>معدل کل</span>
+                            <strong>۱۸.۷۵</strong>
+                            <small>از ۲۰</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon orange"><i data-lucide="clipboard-check"></i></div>
+                        <div>
+                            <span>درصد حضور</span>
+                            <strong>۹۶٪</strong>
+                            <small>عملکرد عالی</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue"><i data-lucide="notebook-pen"></i></div>
+                        <div>
+                            <span>تکالیف باقی‌مانده</span>
+                            <strong>۳</strong>
+                            <small>نیازمند انجام</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple"><i data-lucide="calendar-check"></i></div>
+                        <div>
+                            <span>امتحانات پیش‌رو</span>
+                            <strong>۲</strong>
+                            <small>در این هفته</small>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="content-grid">
+                    <article class="panel-card shortcuts-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3>دسترسی سریع</h3>
+                                <p>بخش مورد نظرت رو انتخاب کن</p>
+                            </div>
+                        </div>
+
+                        <div class="shortcuts-grid">
+                            <button class="shortcut" data-page="grades">
+                                <i data-lucide="chart-no-axes-column-increasing"></i>
+                                <span>مشاهده نمرات</span>
+                            </button>
+                            <button class="shortcut" data-page="schedule">
+                                <i data-lucide="calendar-days"></i>
+                                <span>برنامه کلاسی</span>
+                            </button>
+                            <button class="shortcut" data-page="assignments">
+                                <i data-lucide="book-check"></i>
+                                <span>تکالیف من</span>
+                            </button>
+                            <button class="shortcut" data-page="attendance">
+                                <i data-lucide="clipboard-check"></i>
+                                <span>حضور و غیاب</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="panel-card schedule-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3>برنامه امروز</h3>
+                                <p>کلاس‌های روز جاری</p>
+                            </div>
+                            <button class="text-button" data-page="schedule">مشاهده همه</button>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="schedule-time">۸:۰۰</div>
+                            <div class="schedule-info">
+                                <strong>ریاضی</strong>
+                                <span>کلاس ۱۲۱ · آقای احمدی</span>
+                            </div>
+                            <span class="schedule-color math"></span>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="schedule-time">۱۰:۰۰</div>
+                            <div class="schedule-info">
+                                <strong>فیزیک</strong>
+                                <span>کلاس ۱۲۱ · خانم محمدی</span>
+                            </div>
+                            <span class="schedule-color physics"></span>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="schedule-time">۱۲:۰۰</div>
+                            <div class="schedule-info">
+                                <strong>زبان انگلیسی</strong>
+                                <span>کلاس ۱۲۱ · آقای رضایی</span>
+                            </div>
+                            <span class="schedule-color english"></span>
+                        </div>
+                    </article>
+
+                    <article class="panel-card tasks-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3>تکالیف اخیر</h3>
+                                <p>کارهایی که باید انجام بدی</p>
+                            </div>
+                            <button class="text-button" data-page="assignments">مشاهده همه</button>
+                        </div>
+
+                        <div class="task-item">
+                            <div class="task-icon"><i data-lucide="calculator"></i></div>
+                            <div class="task-info">
+                                <strong>تمرین فصل سوم ریاضی</strong>
+                                <span>مهلت تحویل: فردا</span>
+                            </div>
+                            <span class="status pending">در انتظار</span>
+                        </div>
+
+                        <div class="task-item">
+                            <div class="task-icon"><i data-lucide="atom"></i></div>
+                            <div class="task-info">
+                                <strong>گزارش آزمایش فیزیک</strong>
+                                <span>مهلت تحویل: ۲ روز دیگر</span>
+                            </div>
+                            <span class="status pending">در انتظار</span>
+                        </div>
+                    </article>
+
+                    <article class="panel-card announcements-card">
+                        <div class="section-heading">
+                            <div>
+                                <h3>آخرین اطلاعیه‌ها</h3>
+                                <p>اخبار و اطلاعیه‌های مدرسه</p>
+                            </div>
+                            <button class="text-button" data-page="announcements">مشاهده همه</button>
+                        </div>
+
+                        <div class="announcement-item">
+                            <div class="announcement-icon"><i data-lucide="megaphone"></i></div>
+                            <div>
+                                <strong>زمان‌بندی امتحانات میان‌ترم</strong>
+                                <p>برنامه امتحانات در سامانه قرار گرفت.</p>
+                                <span>امروز</span>
+                            </div>
+                        </div>
+
+                        <div class="announcement-item">
+                            <div class="announcement-icon"><i data-lucide="calendar"></i></div>
+                            <div>
+                                <strong>جلسه اولیا و مربیان</strong>
+                                <p>جلسه روز چهارشنبه برگزار می‌شود.</p>
+                                <span>دیروز</span>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <footer class="page-footer">
+                    <span>سامانه مدیریت مدرسه</span>
+                    <span>تمامی حقوق محفوظ است © ۱۴۰۵</span>
+                </footer>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
