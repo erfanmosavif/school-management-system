@@ -13,7 +13,6 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
@@ -21,7 +20,12 @@
 
         <aside class="sidebar">
             <div class="brand">
-                <div class="brand-icon"><i data-lucide="graduation-cap"></i></div>
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m2 10 10-5 10 5-10 5-10-5Z" />
+                        <path d="M6 12v5c4 3 8 3 12 0v-5" />
+                    </svg>
+                </div>
                 <div>
                     <h2>مدرسه من</h2>
                     <span>سامانه مدیریت مدرسه</span>
@@ -31,46 +35,47 @@
             <div class="sidebar-label">منوی اصلی</div>
 
             <nav class="nav-menu">
-                <a href="#" class="nav-link active" data-page="dashboard">
-                    <i data-lucide="layout-dashboard"></i><span>داشبورد</span>
+                <a href="index.html" class="nav-link active">
+                    <span>▦</span><span>داشبورد</span>
                 </a>
-                <a href="#" class="nav-link" data-page="profile">
-                    <i data-lucide="user-round"></i><span>پروفایل من</span>
+                <a href="profile.html" class="nav-link">
+                    <span>♙</span><span>پروفایل من</span>
                 </a>
-                <a href="#" class="nav-link" data-page="grades">
-                    <i data-lucide="chart-no-axes-column-increasing"></i><span>نمرات</span>
+                <a href="grades.html" class="nav-link">
+                    <span>▥</span><span>نمرات</span>
                 </a>
-                <a href="#" class="nav-link" data-page="schedule">
-                    <i data-lucide="calendar-days"></i><span>برنامه هفتگی</span>
+                <a href="schedule.html" class="nav-link">
+                    <span>▦</span><span>برنامه هفتگی</span>
                 </a>
-                <a href="#" class="nav-link" data-page="assignments">
-                    <i data-lucide="notebook-pen"></i><span>تکالیف</span>
+                <a href="assignments.html" class="nav-link">
+                    <span>▤</span><span>تکالیف</span>
                 </a>
-                <a href="#" class="nav-link" data-page="attendance">
-                    <i data-lucide="clipboard-check"></i><span>حضور و غیاب</span>
+                <a href="attendance.html" class="nav-link">
+                    <span>✓</span><span>حضور و غیاب</span>
                 </a>
-                <a href="#" class="nav-link" data-page="exams">
-                    <i data-lucide="file-text"></i><span>امتحانات</span>
+                <a href="exams.html" class="nav-link">
+                    <span>▧</span><span>امتحانات</span>
                 </a>
-                <a href="#" class="nav-link" data-page="announcements">
-                    <i data-lucide="megaphone"></i><span>اطلاعیه‌ها</span>
+                <a href="announcements.html" class="nav-link">
+                    <span>♢</span><span>اطلاعیه‌ها</span>
                 </a>
             </nav>
 
             <div class="sidebar-bottom">
-                <a href="#" class="nav-link" data-page="settings">
-                    <i data-lucide="settings"></i><span>تنظیمات</span>
+                <a href="settings.html" class="nav-link">
+                    <span>⚙</span><span>تنظیمات</span>
                 </a>
-                <a href="#" class="nav-link" data-page="help">
-                    <i data-lucide="circle-help"></i><span>راهنما و پشتیبانی</span>
+                <a href="help.html" class="nav-link">
+                    <span>?</span><span>راهنما و پشتیبانی</span>
                 </a>
-                <a href="#" class="nav-link logout" id="logoutBtn">
-                    <i data-lucide="log-out"></i><span>خروج از حساب</span>
-                </a>
+                <button type="button" class="nav-link logout">
+                    <span>⇥</span><span>خروج از حساب</span>
+                </button>
             </div>
         </aside>
 
         <main class="main-content">
+
             <header class="topbar">
                 <div class="page-heading">
                     <h1>داشبورد دانش‌آموز</h1>
@@ -78,8 +83,12 @@
                 </div>
 
                 <div class="topbar-actions">
-                    <button class="icon-button notification-btn" aria-label="اعلان‌ها">
-                        <i data-lucide="bell"></i>
+                    <button type="button" class="icon-button notification-btn" aria-label="اعلان‌ها">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                            <path d="M10 21h4" />
+                        </svg>
                         <span class="notification-dot"></span>
                     </button>
 
@@ -100,55 +109,61 @@
                         <span class="welcome-label">پنل دانش‌آموزی</span>
                         <h2>سلام، شیدا عزیز! 👋</h2>
                         <p>امروز فرصت تازه‌ای برای یادگیری و پیشرفت داری. با انرژی ادامه بده!</p>
-                        <button class="primary-button" data-page="schedule">
+                        <a href="schedule.html" class="primary-button">
                             مشاهده برنامه امروز
-                            <i data-lucide="arrow-left"></i>
-                        </button>
+                            <span>←</span>
+                        </a>
                     </div>
                     <div class="welcome-illustration">
-                        <i data-lucide="book-open-check"></i>
+                        <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                            <path d="m9 9 2 2 4-4" />
+                        </svg>
                     </div>
                 </section>
 
                 <section class="stats-grid">
                     <article class="stat-card">
-                        <div class="stat-icon turquoise"><i data-lucide="graduation-cap"></i></div>
+                        <div class="stat-icon turquoise">▥</div>
                         <div>
                             <span>معدل کل</span>
                             <strong>۱۸.۷۵</strong>
-                            <small>از ۲۰</small>
+                            <small>از ۲۰ · نمونه</small>
                         </div>
                     </article>
 
                     <article class="stat-card">
-                        <div class="stat-icon orange"><i data-lucide="clipboard-check"></i></div>
+                        <div class="stat-icon orange">✓</div>
                         <div>
                             <span>درصد حضور</span>
                             <strong>۹۶٪</strong>
-                            <small>عملکرد عالی</small>
+                            <small>نمونه نمایشی</small>
                         </div>
                     </article>
 
                     <article class="stat-card">
-                        <div class="stat-icon blue"><i data-lucide="notebook-pen"></i></div>
+                        <div class="stat-icon blue">▤</div>
                         <div>
                             <span>تکالیف باقی‌مانده</span>
                             <strong>۳</strong>
-                            <small>نیازمند انجام</small>
+                            <small>نمونه نمایشی</small>
                         </div>
                     </article>
 
                     <article class="stat-card">
-                        <div class="stat-icon purple"><i data-lucide="calendar-check"></i></div>
+                        <div class="stat-icon purple">▦</div>
                         <div>
                             <span>امتحانات پیش‌رو</span>
                             <strong>۲</strong>
-                            <small>در این هفته</small>
+                            <small>نمونه نمایشی</small>
                         </div>
                     </article>
                 </section>
 
                 <section class="content-grid">
+
                     <article class="panel-card shortcuts-card">
                         <div class="section-heading">
                             <div>
@@ -158,22 +173,22 @@
                         </div>
 
                         <div class="shortcuts-grid">
-                            <button class="shortcut" data-page="grades">
-                                <i data-lucide="chart-no-axes-column-increasing"></i>
+                            <a href="grades.html" class="shortcut">
+                                <span>▥</span>
                                 <span>مشاهده نمرات</span>
-                            </button>
-                            <button class="shortcut" data-page="schedule">
-                                <i data-lucide="calendar-days"></i>
+                            </a>
+                            <a href="schedule.html" class="shortcut">
+                                <span>▦</span>
                                 <span>برنامه کلاسی</span>
-                            </button>
-                            <button class="shortcut" data-page="assignments">
-                                <i data-lucide="book-check"></i>
+                            </a>
+                            <a href="assignments.html" class="shortcut">
+                                <span>▤</span>
                                 <span>تکالیف من</span>
-                            </button>
-                            <button class="shortcut" data-page="attendance">
-                                <i data-lucide="clipboard-check"></i>
+                            </a>
+                            <a href="attendance.html" class="shortcut">
+                                <span>✓</span>
                                 <span>حضور و غیاب</span>
-                            </button>
+                            </a>
                         </div>
                     </article>
 
@@ -181,9 +196,9 @@
                         <div class="section-heading">
                             <div>
                                 <h3>برنامه امروز</h3>
-                                <p>کلاس‌های روز جاری</p>
+                                <p>کلاس‌های روز جاری · نمونه نمایشی</p>
                             </div>
-                            <button class="text-button" data-page="schedule">مشاهده همه</button>
+                            <a href="schedule.html" class="text-button">مشاهده همه</a>
                         </div>
 
                         <div class="schedule-item">
@@ -220,11 +235,11 @@
                                 <h3>تکالیف اخیر</h3>
                                 <p>کارهایی که باید انجام بدی</p>
                             </div>
-                            <button class="text-button" data-page="assignments">مشاهده همه</button>
+                            <a href="assignments.html" class="text-button">مشاهده همه</a>
                         </div>
 
                         <div class="task-item">
-                            <div class="task-icon"><i data-lucide="calculator"></i></div>
+                            <div class="task-icon">∑</div>
                             <div class="task-info">
                                 <strong>تمرین فصل سوم ریاضی</strong>
                                 <span>مهلت تحویل: فردا</span>
@@ -233,7 +248,7 @@
                         </div>
 
                         <div class="task-item">
-                            <div class="task-icon"><i data-lucide="atom"></i></div>
+                            <div class="task-icon">⚛</div>
                             <div class="task-info">
                                 <strong>گزارش آزمایش فیزیک</strong>
                                 <span>مهلت تحویل: ۲ روز دیگر</span>
@@ -248,27 +263,28 @@
                                 <h3>آخرین اطلاعیه‌ها</h3>
                                 <p>اخبار و اطلاعیه‌های مدرسه</p>
                             </div>
-                            <button class="text-button" data-page="announcements">مشاهده همه</button>
+                            <a href="announcements.html" class="text-button">مشاهده همه</a>
                         </div>
 
                         <div class="announcement-item">
-                            <div class="announcement-icon"><i data-lucide="megaphone"></i></div>
+                            <div class="announcement-icon">♢</div>
                             <div>
                                 <strong>زمان‌بندی امتحانات میان‌ترم</strong>
                                 <p>برنامه امتحانات در سامانه قرار گرفت.</p>
-                                <span>امروز</span>
+                                <span>امروز · نمونه نمایشی</span>
                             </div>
                         </div>
 
                         <div class="announcement-item">
-                            <div class="announcement-icon"><i data-lucide="calendar"></i></div>
+                            <div class="announcement-icon">▦</div>
                             <div>
                                 <strong>جلسه اولیا و مربیان</strong>
                                 <p>جلسه روز چهارشنبه برگزار می‌شود.</p>
-                                <span>دیروز</span>
+                                <span>دیروز · نمونه نمایشی</span>
                             </div>
                         </div>
                     </article>
+
                 </section>
 
                 <footer class="page-footer">
@@ -279,8 +295,6 @@
             </section>
         </main>
     </div>
-
-    <script src="js/app.js"></script>
 </body>
 
 </html>

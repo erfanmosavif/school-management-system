@@ -756,3 +756,11 @@ a {
         align-items: flex-start;
     }
 }
+
+.nav-link {
+    gap: 13px;
+}
+
+.nav-link svg {
+    flex-shrink: 0;
+}
