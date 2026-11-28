@@ -1,224 +1,188 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پروفایل دانش‌آموز | سامانه مدرسه</title>
-
+    <title>پروفایل من | پنل دانش‌آموز</title>
     <link rel="stylesheet" href="css/style.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <div class="app-container">
+<div class="app-container">
 
-        <aside class="sidebar">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m2 10 10-5 10 5-10 5-10-5Z"/>
+                    <path d="M6 12v5c3 2 9 2 12 0v-5"/>
+                </svg>
+            </div>
+            <div>
+                <h2>مدرسه هوشمند</h2>
+                <span>سامانه مدیریت آموزشی</span>
+            </div>
+        </div>
 
-            <div class="brand">
-                <div class="brand-icon">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m2 10 10-5 10 5-10 5-10-5Z" />
-                        <path d="M6 12v5c3 2 9 2 12 0v-5" />
-                    </svg>
-                </div>
+        <div class="sidebar-label">منوی اصلی</div>
 
-                <div>
-                    <h2>مدرسه هوشمند</h2>
-                    <span>سامانه مدیریت آموزشی</span>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link"><span>▦</span><span>داشبورد</span></a>
+            <a href="profile.html" class="nav-link active"><span>♙</span><span>پروفایل من</span></a>
+            <a href="grades.html" class="nav-link"><span>▥</span><span>نمرات</span></a>
+            <a href="schedule.html" class="nav-link"><span>▦</span><span>برنامه هفتگی</span></a>
+            <a href="assignments.html" class="nav-link"><span>▤</span><span>تکالیف</span></a>
+            <a href="attendance.html" class="nav-link"><span>✓</span><span>حضور و غیاب</span></a>
+            <a href="exams.html" class="nav-link"><span>▧</span><span>امتحانات</span></a>
+            <a href="announcements.html" class="nav-link"><span>◉</span><span>اطلاعیه‌ها</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="settings.html" class="nav-link"><span>⚙</span><span>تنظیمات</span></a>
+            <a href="help.html" class="nav-link"><span>?</span><span>راهنما</span></a>
+            <button type="button" class="nav-link logout"><span>↪</span><span>خروج از حساب</span></button>
+        </div>
+    </aside>
+
+    <main class="main-content profile-page">
+
+        <header class="topbar">
+            <div class="page-heading">
+                <h1>پروفایل من</h1>
+                <p>اطلاعات شخصی و وضعیت تحصیلی خود را مدیریت کنید.</p>
+            </div>
+            <div class="topbar-actions">
+                <div class="profile-summary">
+                    <div class="avatar">ش</div>
+                    <div>
+                        <strong>شیدا شیرنی</strong>
+                        <span>دانش‌آموز پایه دوازدهم</span>
+                    </div>
                 </div>
             </div>
+        </header>
 
-            <div class="sidebar-label">منوی اصلی</div>
+        <div class="profile-content">
 
-            <nav class="nav-menu">
-                <a href="index.html" class="nav-link">
-                    <span>▦</span><span>داشبورد</span>
-                </a>
-
-                <a href="profile.html" class="nav-link active">
-                    <span>♙</span><span>پروفایل&nbsp;من</span>
-                </a>
-
-                <a href="grades.html" class="nav-link">
-                    <span>▥</span><span>نمرات</span>
-                </a>
-
-                <a href="schedule.html" class="nav-link">
-                    <span>▦</span><span>برنامه هفتگی</span>
-                </a>
-
-                <a href="assignments.html" class="nav-link">
-                    <span>▤</span><span>تکالیف</span>
-                </a>
-
-                <a href="attendance.html" class="nav-link">
-                    <span>✓</span><span>حضور و غیاب</span>
-                </a>
-
-                <a href="exams.html" class="nav-link">
-                    <span>▧</span><span>امتحانات</span>
-                </a>
-
-                <a href="announcements.html" class="nav-link">
-                    <span>◉</span><span>اطلاعیه‌ها</span>
-                </a>
-            </nav>
-
-            <div class="sidebar-bottom">
-                <a href="settings.html" class="nav-link">
-                    <span>⚙</span><span>تنظیمات</span>
-                </a>
-
-                <a href="help.html" class="nav-link">
-                    <span>?</span><span>راهنما</span>
-                </a>
-
-                <button type="button" class="nav-link logout">
-                    <span>↪</span><span>خروج از حساب</span>
-                </button>
-            </div>
-
-        </aside>
-
-        <main class="main-content">
-
-            <header class="topbar">
-                <div class="page-heading">
-                    <h1>پروفایل من</h1>
-                    <p>اطلاعات شخصی و تحصیلی خود را مشاهده کنید</p>
-                </div>
-
-                <div class="topbar-actions">
-                    <div class="profile-summary">
-                        <div class="avatar">ش</div>
-                        <div>
-                            <strong>شیدا شیرنی</strong>
-                            <span>دانش‌آموز</span>
+            <section class="profile-hero">
+                <div class="profile-hero-pattern"></div>
+                <div class="profile-hero-main">
+                    <div class="profile-avatar-large">ش</div>
+                    <div class="profile-identity">
+                        <span class="profile-eyebrow">پروفایل دانش‌آموزی</span>
+                        <h2>شیدا شیرنی</h2>
+                        <p>دانش‌آموز دوازدهم تجربی · کلاس الف</p>
+                        <div class="profile-tags">
+                            <span class="profile-tag"><i></i> دانش‌آموز فعال</span>
+                            <span class="profile-tag">شماره دانش‌آموزی: ۱۴۰۳۰۱۲۵</span>
                         </div>
                     </div>
                 </div>
-            </header>
+                <div class="profile-hero-side">
+                    <span>سال تحصیلی</span>
+                    <strong>۱۴۰۵ - ۱۴۰۶</strong>
+                    <small>مدرسه هوشمند</small>
+                </div>
+            </section>
 
-            <div class="page-content">
+            <section class="profile-overview">
+                <article class="profile-mini-card">
+                    <div class="profile-mini-icon teal">
+                        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg>
+                    </div>
+                    <div><span>وضعیت تحصیلی</span><strong>فعال</strong></div>
+                </article>
+                <article class="profile-mini-card">
+                    <div class="profile-mini-icon orange">
+                        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+                    </div>
+                    <div><span>رشته تحصیلی</span><strong>علوم تجربی</strong></div>
+                </article>
+                <article class="profile-mini-card">
+                    <div class="profile-mini-icon navy">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4m8-4v4M3 10h18"/></svg>
+                    </div>
+                    <div><span>پایه تحصیلی</span><strong>دوازدهم</strong></div>
+                </article>
+            </section>
 
-                <section class="inner-page-card">
+            <div class="profile-section-grid">
 
-                    <div class="section-heading">
+                <section class="profile-panel">
+                    <div class="profile-panel-heading">
                         <div>
+                            <span class="profile-section-kicker">PERSONAL INFORMATION</span>
                             <h3>اطلاعات شخصی</h3>
-                            <p>مشخصات فردی دانش‌آموز</p>
+                            <p>مشخصات هویتی و فردی شما</p>
                         </div>
-
-                        <div class="stat-icon turquoise">♙</div>
+                        <span class="profile-heading-icon">♙</span>
                     </div>
 
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <span>نام و نام خانوادگی</span>
-                            <strong>شیدا شیرنی</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>شماره دانش‌آموزی</span>
-                            <strong>۱۴۰۳۰۱۲۵</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>مقطع تحصیلی</span>
-                            <strong>متوسطه دوم</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>پایه تحصیلی</span>
-                            <strong>دوازدهم</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>رشته تحصیلی</span>
-                            <strong>علوم تجربی</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>وضعیت تحصیلی</span>
-                            <strong>
-                                <span class="page-badge success">فعال</span>
-                            </strong>
-                        </div>
+                    <div class="profile-info-grid">
+                        <div class="profile-info-item"><span>نام و نام خانوادگی</span><strong>شیدا شیرنی</strong></div>
+                        <div class="profile-info-item"><span>شماره دانش‌آموزی</span><strong>۱۴۰۳۰۱۲۵</strong></div>
+                        <div class="profile-info-item"><span>مقطع تحصیلی</span><strong>متوسطه دوم</strong></div>
+                        <div class="profile-info-item"><span>پایه تحصیلی</span><strong>دوازدهم</strong></div>
+                        <div class="profile-info-item"><span>رشته تحصیلی</span><strong>علوم تجربی</strong></div>
+                        <div class="profile-info-item"><span>وضعیت پرونده</span><strong class="profile-status">فعال</strong></div>
                     </div>
-
                 </section>
 
-                <section class="inner-page-card">
-
-                    <h3 class="inner-page-title">اطلاعات تماس</h3>
-
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <span>شماره تماس</span>
-                            <strong>۰۹۱۲۱۲۳۴۵۶۷</strong>
+                <section class="profile-panel">
+                    <div class="profile-panel-heading">
+                        <div>
+                            <span class="profile-section-kicker">CONTACT DETAILS</span>
+                            <h3>اطلاعات تماس</h3>
+                            <p>راه‌های ارتباطی و اطلاعات سرپرست</p>
                         </div>
-
-                        <div class="info-item">
-                            <span>ایمیل</span>
-                            <strong>student@example.com</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>نام سرپرست</span>
-                            <strong>---</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>نشانی محل سکونت</span>
-                            <strong>---</strong>
-                        </div>
+                        <span class="profile-heading-icon">⌕</span>
                     </div>
 
+                    <div class="profile-info-grid">
+                        <div class="profile-info-item"><span>شماره تماس</span><strong>۰۹۱۲۱۲۳۴۵۶۷</strong></div>
+                        <div class="profile-info-item"><span>ایمیل</span><strong>student@example.com</strong></div>
+                        <div class="profile-info-item"><span>نام سرپرست</span><strong>تکمیل نشده</strong></div>
+                        <div class="profile-info-item"><span>شماره تماس سرپرست</span><strong>تکمیل نشده</strong></div>
+                        <div class="profile-info-item profile-info-wide"><span>نشانی محل سکونت</span><strong>اطلاعاتی ثبت نشده است</strong></div>
+                    </div>
                 </section>
 
-                <section class="inner-page-card">
-
-                    <h3 class="inner-page-title">اطلاعات آموزشی</h3>
-
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <span>نام مدرسه</span>
-                            <strong>مدرسه هوشمند</strong>
+                <section class="profile-panel profile-education-panel">
+                    <div class="profile-panel-heading">
+                        <div>
+                            <span class="profile-section-kicker">EDUCATIONAL DETAILS</span>
+                            <h3>اطلاعات آموزشی</h3>
+                            <p>مشخصات مدرسه و وضعیت ثبت‌نام</p>
                         </div>
-
-                        <div class="info-item">
-                            <span>سال تحصیلی</span>
-                            <strong>۱۴۰۵ - ۱۴۰۶</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>کلاس</span>
-                            <strong>دوازدهم تجربی - الف</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>وضعیت ثبت‌نام</span>
-                            <strong>
-                                <span class="page-badge success">ثبت‌نام شده</span>
-                            </strong>
-                        </div>
+                        <span class="profile-heading-icon">▤</span>
                     </div>
 
+                    <div class="profile-info-grid">
+                        <div class="profile-info-item"><span>نام مدرسه</span><strong>مدرسه هوشمند</strong></div>
+                        <div class="profile-info-item"><span>سال تحصیلی</span><strong>۱۴۰۵ - ۱۴۰۶</strong></div>
+                        <div class="profile-info-item"><span>کلاس</span><strong>دوازدهم تجربی - الف</strong></div>
+                        <div class="profile-info-item"><span>وضعیت ثبت‌نام</span><strong class="profile-status">ثبت‌نام شده</strong></div>
+                    </div>
                 </section>
+
+                <aside class="profile-help-card">
+                    <div class="profile-help-symbol">✦</div>
+                    <h3>اطلاعاتت رو به‌روز نگه دار!</h3>
+                    <p>برای اطلاع‌رسانی بهتر مدرسه، از صحت شماره تماس و اطلاعات سرپرست خود مطمئن شو.</p>
+                    <span>در صورت نیاز به تغییر اطلاعات، با دفتر مدرسه تماس بگیر.</span>
+                </aside>
 
             </div>
+        </div>
 
-            <footer class="page-footer">
-                <span>سامانه مدیریت مدرسه</span>
-                <span>تمامی حقوق محفوظ است © ۱۴۰۵</span>
-            </footer>
+        <footer class="page-footer">
+            <span>سامانه مدیریت مدرسه</span>
+            <span>تمامی حقوق محفوظ است © ۱۴۰۵</span>
+        </footer>
 
-        </main>
-
-    </div>
+    </main>
+</div>
 </body>
-
 </html>
