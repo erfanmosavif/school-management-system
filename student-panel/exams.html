@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحانات | سامانه مدرسه</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m2 10 10-5 10 5-10 5-10-5Z" />
+                        <path d="M6 12v5c3 2 9 2 12 0v-5" />
+                        <path d="M22 10v6" />
+                    </svg>
+                </div>
+                <div>
+                    <h2>مدرسه هوشمند</h2>
+                    <span>سامانه مدیریت آموزشی</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">منوی اصلی</div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link"><span>▦</span><span>داشبورد</span></a>
+                <a href="profile.html" class="nav-link"><span>♙</span><span>پروفایل من</span></a>
+                <a href="grades.html" class="nav-link"><span>▥</span><span>نمرات</span></a>
+                <a href="schedule.html" class="nav-link"><span>▦</span><span>برنامه هفتگی</span></a>
+                <a href="assignments.html" class="nav-link"><span>▤</span><span>تکالیف</span></a>
+                <a href="attendance.html" class="nav-link"><span>☑</span><span>حضور و غیاب</span></a>
+                <a href="exams.html" class="nav-link active"><span>▧</span><span>امتحانات</span></a>
+                <a href="announcements.html" class="nav-link"><span>♢</span><span>اطلاعیه‌ها</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link"><span>⚙</span><span>تنظیمات</span></a>
+                <a href="help.html" class="nav-link"><span>?</span><span>راهنما</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="page-heading">
+                    <h1>امتحانات</h1>
+                    <p>برنامه و وضعیت آزمون‌های شما</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="profile-summary">
+                        <div class="avatar">ش</div>
+                        <div>
+                            <strong>شیدا شیرنی</strong>
+                            <span>دانش‌آموز</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+
+                <p class="page-note">اطلاعات و برنامه آزمون‌های زیر صرفاً نمونه نمایشی هستند.</p>
+
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">▦</div>
+                        <div>
+                            <span>کل امتحانات</span>
+                            <strong>۸ آزمون</strong>
+                            <small>در نیم‌سال جاری</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon turquoise">✓</div>
+                        <div>
+                            <span>برگزارشده</span>
+                            <strong>۵ آزمون</strong>
+                            <small>تا این تاریخ</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">◷</div>
+                        <div>
+                            <span>باقی‌مانده</span>
+                            <strong>۳ آزمون</strong>
+                            <small>در انتظار برگزاری</small>
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="inner-page-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>فهرست امتحانات</h3>
+                            <p>برنامه آزمون‌های نیم‌سال جاری</p>
+                        </div>
+                        <span class="page-badge warning">۳ آزمون پیش‌رو</span>
+                    </div>
+
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>نام درس</th>
+                                    <th>تاریخ</th>
+                                    <th>ساعت</th>
+                                    <th>محل برگزاری</th>
+                                    <th>وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ریاضی</td>
+                                    <td>۱۴۰۵/۰۹/۰۵</td>
+                                    <td>۸:۰۰</td>
+                                    <td>کلاس ۱۰۱</td>
+                                    <td><span class="page-badge warning">پیش‌رو</span></td>
+                                </tr>
+                                <tr>
+                                    <td>علوم</td>
+                                    <td>۱۴۰۵/۰۹/۰۷</td>
+                                    <td>۱۰:۰۰</td>
+                                    <td>کلاس ۱۰۲</td>
+                                    <td><span class="page-badge warning">پیش‌رو</span></td>
+                                </tr>
+                                <tr>
+                                    <td>زبان انگلیسی</td>
+                                    <td>۱۴۰۵/۰۹/۱۰</td>
+                                    <td>۹:۰۰</td>
+                                    <td>کلاس ۱۰۳</td>
+                                    <td><span class="page-badge warning">پیش‌رو</span></td>
+                                </tr>
+                                <tr>
+                                    <td>فارسی</td>
+                                    <td>۱۴۰۵/۰۸/۲۰</td>
+                                    <td>۸:۰۰</td>
+                                    <td>کلاس ۱۰۱</td>
+                                    <td><span class="page-badge success">برگزارشده</span></td>
+                                </tr>
+                                <tr>
+                                    <td>مطالعات اجتماعی</td>
+                                    <td>۱۴۰۵/۰۸/۱۸</td>
+                                    <td>۱۰:۰۰</td>
+                                    <td>کلاس ۱۰۲</td>
+                                    <td><span class="page-badge success">برگزارشده</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <section class="inner-page-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>نکات مهم امتحانات</h3>
+                            <p>مواردی که پیش از حضور در جلسه باید رعایت کنید</p>
+                        </div>
+                    </div>
+
+                    <div class="page-list">
+                        <div class="page-list-item">
+                            <div class="task-icon">◷</div>
+                            <div>
+                                <strong>حضور به‌موقع</strong>
+                                <p>حداقل ۱۵ دقیقه پیش از شروع آزمون در محل حضور داشته باشید.</p>
+                            </div>
+                        </div>
+
+                        <div class="page-list-item">
+                            <div class="task-icon">▣</div>
+                            <div>
+                                <strong>کارت دانش‌آموزی</strong>
+                                <p>همراه داشتن کارت دانش‌آموزی الزامی است.</p>
+                            </div>
+                        </div>
+
+                        <div class="page-list-item">
+                            <div class="task-icon">✎</div>
+                            <div>
+                                <strong>وسایل موردنیاز</strong>
+                                <p>وسایل موردنیاز آزمون را از قبل آماده کنید.</p>
+                            </div>
+                        </div>
+
+                        <div class="page-list-item">
+                            <div class="task-icon">!</div>
+                            <div>
+                                <strong>قوانین آزمون</strong>
+                                <p>از همراه داشتن وسایل غیرمجاز خودداری کنید.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="page-footer">
+                <span>سامانه مدیریت مدرسه</span>
+                <span>تمامی حقوق محفوظ است © ۱۴۰۵</span>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+
+</html>
