@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نمرات | سامانه مدرسه</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m2 10 10-5 10 5-10 5-10-5Z" />
+                        <path d="M6 12v5c3 2 9 2 12 0v-5" />
+                    </svg>
+                </div>
+                <div>
+                    <h2>مدرسه هوشمند</h2>
+                    <span>سامانه مدیریت آموزشی</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">منوی اصلی</div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link"><span>▦</span><span>داشبورد</span></a>
+                <a href="profile.html" class="nav-link"><span>♙</span><span>پروفایل من</span></a>
+                <a href="grades.html" class="nav-link active"><span>▥</span><span>نمرات</span></a>
+                <a href="schedule.html" class="nav-link"><span>▦</span><span>برنامه هفتگی</span></a>
+                <a href="assignments.html" class="nav-link"><span>▤</span><span>تکالیف</span></a>
+                <a href="attendance.html" class="nav-link"><span>✓</span><span>حضور و غیاب</span></a>
+                <a href="exams.html" class="nav-link"><span>▧</span><span>امتحانات</span></a>
+                <a href="announcements.html" class="nav-link"><span>◉</span><span>اطلاعیه‌ها</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link"><span>⚙</span><span>تنظیمات</span></a>
+                <a href="help.html" class="nav-link"><span>?</span><span>راهنما</span></a>
+                <button type="button" class="nav-link logout"><span>↪</span><span>خروج از حساب</span></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="page-heading">
+                    <h1>نمرات من</h1>
+                    <p>مشاهده کارنامه و وضعیت تحصیلی</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="profile-summary">
+                        <div class="avatar">ش</div>
+                        <div>
+                            <strong>شیدا شیرنی</strong>
+                            <span>دانش‌آموز</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+
+                <p class="page-note">اطلاعات و نمرات زیر صرفاً نمونه نمایشی هستند.</p>
+
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon turquoise">▥</div>
+                        <div>
+                            <span>معدل کل</span>
+                            <strong>۱۸.۷۵</strong>
+                            <small>عملکرد تحصیلی نمونه</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">▤</div>
+                        <div>
+                            <span>تعداد دروس</span>
+                            <strong>۱۲</strong>
+                            <small>دروس این ترم</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">↗</div>
+                        <div>
+                            <span>بالاترین نمره</span>
+                            <strong>۲۰</strong>
+                            <small>بهترین عملکرد نمونه</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">★</div>
+                        <div>
+                            <span>وضعیت تحصیلی</span>
+                            <strong>عالی</strong>
+                            <small>وضعیت نمونه</small>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="inner-page-card">
+                    <div class="section-heading">
+                        <div>
+                            <h3>کارنامه تحصیلی</h3>
+                            <p>نمرات دروس در سال تحصیلی ۱۴۰۵ - ۱۴۰۶</p>
+                        </div>
+                        <span class="page-badge success">نیمسال اول</span>
+                    </div>
+
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ردیف</th>
+                                    <th>نام درس</th>
+                                    <th>نام دبیر</th>
+                                    <th>نمره</th>
+                                    <th>وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>۱</td>
+                                    <td>ریاضی</td>
+                                    <td>آقای احمدی</td>
+                                    <td>۱۹</td>
+                                    <td><span class="page-badge success">قبول</span></td>
+                                </tr>
+                                <tr>
+                                    <td>۲</td>
+                                    <td>فیزیک</td>
+                                    <td>خانم رضایی</td>
+                                    <td>۱۸.۵</td>
+                                    <td><span class="page-badge success">قبول</span></td>
+                                </tr>
+                                <tr>
+                                    <td>۳</td>
+                                    <td>شیمی</td>
+                                    <td>آقای محمدی</td>
+                                    <td>۲۰</td>
+                                    <td><span class="page-badge success">قبول</span></td>
+                                </tr>
+                                <tr>
+                                    <td>۴</td>
+                                    <td>زیست‌شناسی</td>
+                                    <td>خانم کریمی</td>
+                                    <td>۱۹.۵</td>
+                                    <td><span class="page-badge success">قبول</span></td>
+                                </tr>
+                                <tr>
+                                    <td>۵</td>
+                                    <td>زبان انگلیسی</td>
+                                    <td>آقای مرادی</td>
+                                    <td>۱۷</td>
+                                    <td><span class="page-badge success">قبول</span></td>
+                                </tr>
+                                <tr>
+                                    <td>۶</td>
+                                    <td>ادبیات فارسی</td>
+                                    <td>خانم موسوی</td>
+                                    <td>۱۸</td>
+                                    <td><span class="page-badge success">قبول</span></td>
+                                </tr>
+                                <tr>
+                                    <td>۷</td>
+                                    <td>دین و زندگی</td>
+                                    <td>آقای حسینی</td>
+                                    <td>۱۶.۵</td>
+                                    <td><span class="page-badge success">قبول</span></td>
+                                </tr>
+                                <tr>
+                                    <td>۸</td>
+                                    <td>عربی</td>
+                                    <td>خانم جعفری</td>
+                                    <td>۱۸</td>
+                                    <td><span class="page-badge success">قبول</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="inner-page-card">
+                    <h3 class="inner-page-title">وضعیت تحصیلی</h3>
+                    <div class="info-grid">
+                        <div class="info-item"><span>معدل نیمسال اول</span><strong>۱۸.۷۵</strong></div>
+                        <div class="info-item"><span>معدل نیمسال گذشته</span><strong>۱۸.۲۰</strong></div>
+                        <div class="info-item"><span>تعداد دروس قبول‌شده</span><strong>۱۲ درس</strong></div>
+                        <div class="info-item"><span>وضعیت کلی</span><strong><span class="page-badge success">بسیار
+                                    خوب</span></strong></div>
+                    </div>
+                </section>
+
+            </div>
+
+            <footer class="page-footer">
+                <span>سامانه مدیریت مدرسه</span>
+                <span>تمامی حقوق محفوظ است © ۱۴۰۵</span>
+            </footer>
+
+        </main>
+    </div>
+</body>
+
+</html>

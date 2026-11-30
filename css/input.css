@@ -1,0 +1,14 @@
+﻿@import "tailwindcss";
+@import "./components.css";
+@import "./panels/admin.css";
+@import "./panels/student.css";
+@import "./panels/parent.css";
+
+@theme {
+    --color-cream: #EFE8DD;
+    --color-teal: #76ABAE;
+    --color-slate: #303841;
+    --color-orange: #FF5722;
+
+    --font-vazirmatn: "Vazirmatn", sans-serif;
+}

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه مدیریت مدرسه</title>
+<link rel="stylesheet" href="./css/components.css">
+
+<style>
+:root {
+    --cream:#EFE8DD;
+    --teal:#76ABAE;
+    --navy:#173746;
+    --orange:#FF5722;
+    --ink:#203743;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    min-height:100vh;
+    font-family:Vazirmatn,sans-serif;
+    color:var(--ink);
+    background:
+        radial-gradient(ellipse at 95% 0%,rgba(118,171,174,.5) 0 12%,transparent 12.2%),
+        radial-gradient(ellipse at 0% 48%,rgba(118,171,174,.25) 0 14%,transparent 14.2%),
+        linear-gradient(135deg,#f8f0e5,#f2e9dc 55%,#fff8ef);
+    overflow-x:hidden;
+}
+button { font-family:inherit; }
+.page {
+    min-height:100vh;
+    position:relative;
+    padding:16px 4% 28px;
+    overflow:hidden;
+    background-image:url("./assets/images/background-only.webp");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+.wave {
+    position:absolute;
+    z-index:0;
+    pointer-events:none;
+    border-radius:50%;
+}
+.wave-one {
+    width:570px;height:240px;
+    background:rgba(118,171,174,.45);
+    top:-150px;left:25%;
+    transform:rotate(-12deg);
+}
+.wave-two {
+    width:550px;height:230px;
+    background:rgba(255,87,34,.85);
+    bottom:-190px;right:-100px;
+    transform:rotate(-15deg);
+}
+.wave-three {
+    width:650px;height:170px;
+    background:#173746;
+    bottom:-155px;left:-180px;
+    transform:rotate(8deg);
+}
+.topbar {
+    height:82px;
+    position:relative;
+    z-index:5;
+    border-radius:55px;
+    padding:0 30px;
+    background:linear-gradient(110deg,#193b4a,#102d3b);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 10px 28px rgba(20,49,62,.17);
+    overflow:hidden;
+}
+.topbar::before {
+    content:"";
+    position:absolute;
+    width:420px;height:160px;
+    border:1px solid rgba(118,171,174,.3);
+    border-radius:50%;
+    left:20%;
+    top:-110px;
+    transform:rotate(-20deg);
+}
+.brand {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    z-index:1;
+}
+.brand-logo {
+    width:55px;height:55px;
+    border-radius:16px;
+    display:grid;
+    place-items:center;
+    background:rgba(255,255,255,.1);
+    font-size:33px;
+}
+.brand-name { font-size:15px;font-weight:900; }
+.brand-en { font-size:10px;opacity:.75;margin-top:5px;direction:ltr; }
+.top-actions {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    z-index:1;
+}
+.top-button {
+    border:0;
+    color:white;
+    background:rgba(255,255,255,.09);
+    padding:10px 17px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:13px;
+    transition:.2s;
+}
+.top-button:hover { background:rgba(255,255,255,.2); }
+.hero {
+    position:relative;
+    z-index:2;
+    text-align:center;
+    margin:48px auto 0;
+    max-width:850px;
+}
+.hero h1 {
+    font-size:clamp(25px,3.2vw,43px);
+    font-weight:900;
+    line-height:1.7;
+    margin:0;
+    color:#172f3b;
+}
+.hero h1 span { color:var(--orange); }
+.hero p {
+    font-size:clamp(15px,1.8vw,23px);
+    font-weight:600;
+    margin:7px 0 15px;
+}
+.hero-divider {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    font-size:30px;
+    color:var(--navy);
+}
+.hero-divider span {
+    width:100px;
+    height:1px;
+    background:var(--navy);
+}
+.side-message {
+    position:absolute;
+    top:155px;
+    right:5%;
+    z-index:2;
+    transform:rotate(-8deg);
+    font-size:23px;
+    font-weight:900;
+    line-height:1.8;
+}
+.side-message span { color:var(--orange); }
+.roles {
+    width:min(990px,80%);
+    margin:30px auto 0;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+    position:relative;
+    z-index:3;
+}
+.role-card {
+    min-width:0;
+    overflow:hidden;
+    border-radius:29px;
+    background:rgba(255,255,255,.76);
+    border:2px solid rgba(255,255,255,.9);
+    box-shadow:0 12px 25px rgba(36,56,61,.13);
+    text-decoration:none;
+    color:var(--ink);
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    isolation:isolate;
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        box-shadow .4s ease,
+        border-color .3s ease;
+}
+.role-card:hover {
+    transform:translateY(-12px) scale(1.025);
+    box-shadow:0 24px 45px rgba(23,55,70,.2);
+}
+.role-card::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 55%);
+    opacity:0;
+    transition:opacity .4s ease;
+    pointer-events:none;
+    z-index:2;
+}
+.role-card:hover::before { opacity:1; }
+.role-card.student { border-color:#ffb18e; }
+.role-card.parent { border-color:#c5dddd; }
+.role-card.admin { border-color:#e8d8c6; }
+.role-card.student:hover {
+    border-color:#FF5722;
+    box-shadow:0 22px 45px rgba(255,87,34,.2);
+}
+.role-card.parent:hover {
+    border-color:#438e94;
+    box-shadow:0 22px 45px rgba(67,142,148,.2);
+}
+.role-card.admin:hover {
+    border-color:#173746;
+    box-shadow:0 22px 45px rgba(23,55,70,.2);
+}
+.illustration {
+    height:205px;
+    position:relative;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    transition:background .4s ease;
+}
+.student .illustration {
+    background:linear-gradient(140deg,#fbe2cc,#ffb17f);
+}
+.parent .illustration {
+    background:linear-gradient(140deg,#dcebe5,#a8ccca);
+}
+.admin .illustration {
+    background:linear-gradient(140deg,#dce8e5,#f3e1cf);
+}
+.illustration::before {
+    content:"";
+    position:absolute;
+    width:230px;height:180px;
+    border-radius:45% 55% 40% 60%;
+    background:rgba(255,255,255,.45);
+    bottom:-75px;right:-25px;
+    transform:rotate(-20deg);
+}
+.illustration::after {
+    content:"";
+    position:absolute;
+    width:170px;height:100px;
+    border-radius:50%;
+    background:rgba(255,255,255,.3);
+    top:-55px;left:-30px;
+}
+.person-art {
+    position:relative;
+    z-index:1;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+}
+.person-art img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.person-art svg {
+    height:190px;
+    max-width:95%;
+    filter:drop-shadow(0 8px 7px rgba(20,40,45,.13));
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.role-card:hover .illustration svg {
+    transform:scale(1.09) translateY(-5px);
+}
+.card-content {
+    padding:14px 18px 20px;
+    text-align:center;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+.card-content h2 {
+    font-size:21px;
+    margin:0 0 8px;
+    font-weight:900;
+}
+.card-content p {
+    font-size:13px;
+    line-height:2;
+    color:#52616a;
+    min-height:49px;
+    margin:0 0 17px;
+}
+.enter-button {
+    width:100%;
+    border-radius:40px;
+    padding:14px 10px;
+    color:white;
+    font-weight:800;
+    font-size:13px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,.12);
+    margin-top:auto;
+    position:relative;
+    overflow:hidden;
+    transition:transform .3s ease,box-shadow .3s ease,filter .3s ease;
+}
+.student .enter-button { background:var(--orange); }
+.parent .enter-button { background:#438e94; }
+.admin .enter-button { background:#173746; }
+.enter-button::before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:70%;
+    height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:skewX(-20deg);
+    transition:left .6s ease;
+}
+.role-card:hover .enter-button::before { left:140%; }
+.role-card:hover .enter-button {
+    transform:translateY(-3px);
+    filter:brightness(1.08);
+    box-shadow:0 9px 20px rgba(0,0,0,.2);
+}
+.arrow {
+    width:30px;height:30px;
+    border-radius:50%;
+    background:rgba(255,255,255,.16);
+    display:grid;
+    place-items:center;
+    font-size:18px;
+    transition:transform .3s ease,background .3s ease;
+}
+.role-card:hover .arrow {
+    transform:translateX(-5px);
+    background:rgba(255,255,255,.3);
+}
+.school-scene {
+    position:absolute;
+    z-index:1;
+    left:-20px;
+    top:270px;
+    width:270px;
+    opacity:.95;
+    pointer-events:none;
+}
+.school-scene svg { width:100%;height:auto; }
+.paper-plane {
+    position:absolute;
+    right:4%;
+    top:390px;
+    font-size:75px;
+    color:#438e94;
+    transform:rotate(-20deg);
+    opacity:.8;
+}
+.features {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:35px;
+    margin:43px auto 0;
+    position:relative;
+    z-index:3;
+}
+.feature {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:15px;
+    font-weight:800;
+}
+.feature-icon {
+    font-size:30px;
+    color:var(--navy);
+}
+.feature-separator {
+    width:1px;height:38px;
+    background:#52616a;
+    opacity:.6;
+}
+.help-modal {
+    position:fixed;
+    inset:0;
+    background:rgba(12,32,42,.55);
+    z-index:20;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+.help-modal.show { display:flex; }
+.help-box {
+    max-width:420px;
+    width:100%;
+    background:#fffaf3;
+    padding:28px;
+    border-radius:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+.help-box h3 { margin-top:0; }
+.help-box p { font-size:14px;line-height:2; }
+.close-help {
+    border:0;
+    border-radius:10px;
+    padding:10px 20px;
+    color:white;
+    background:var(--navy);
+    cursor:pointer;
+}
+.wave,.school-scene { display:none; }
+@media(max-width:1100px) {
+    .side-message,.paper-plane { display:none; }
+    .roles { width:min(950px,95%); }
+}
+@media(max-width:750px) {
+    .page { padding:12px 14px 30px; }
+    .topbar { height:70px;padding:0 15px; }
+    .brand-logo { width:43px;height:43px;font-size:25px; }
+    .brand-name { font-size:12px; }
+    .brand-en { font-size:9px; }
+    .hero { margin-top:35px; }
+    .roles {
+        grid-template-columns:1fr;
+        max-width:390px;
+        width:100%;
+        margin-top:25px;
+    }
+    .illustration { height:190px; }
+    .features { flex-wrap:wrap;gap:16px;margin-top:30px; }
+    .feature { font-size:12px; }
+    .feature-separator { height:25px; }
+    .school-scene { display:none; }
+    .role-card:hover { transform:translateY(-5px); }
+    .role-card:hover .illustration svg { transform:none; }
+}
+@media(max-width:400px) {
+    .top-actions { gap:5px; }
+    .top-button { padding:8px 10px;font-size:11px; }
+    .brand-en { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .role-card,
+    .role-card *,
+    .role-card::before {
+        transition:none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+    <div class="wave wave-one"></div>
+    <div class="wave wave-two"></div>
+    <div class="wave wave-three"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+            <div>
+                <div class="brand-name">سامانه مدیریت مدرسه</div>
+                <div class="brand-en">School Management System</div>
+            </div>
+        </div>
+
+        <div class="top-actions">
+            <button class="top-button" id="themeButton" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            <button class="top-button" id="helpButton" type="button">راهنما <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+        </div>
+    </header>
+
+    <div class="side-message">
+        آموزش بهتر،<br>
+        <span>آینده روشن‌تر...</span>
+    </div>
+
+    <main>
+        <section class="hero">
+            <h1>به سامانه <span>مدیریت مدرسه</span> خوش آمدید!</h1>
+            <p>لطفاً مشخص کنید با چه هویتی می‌خواهید وارد شوید؟</p>
+
+            <div class="hero-divider">
+                <span></span> <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> <span></span>
+            </div>
+        </section>
+
+        <section class="roles">
+
+            <!-- پنل دانش‌آموز -->
+            <a class="role-card student" href="./student-panel/index.html">
+                <div class="illustration">
+                    <div class="person-art">
+                        <img
+                            src="./assets/images/Cheerful%20Student%20at%20Campus%20Entrance.png"
+                            alt="دانش‌آموز"
+                        >
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <h2>دانش‌آموز</h2>
+                    <p>ورود به پنل دانش‌آموز<br>و مشاهده اطلاعات تحصیلی</p>
+                    <span class="enter-button">
+                        <span class="arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span>
+                        ورود به پنل دانش‌آموز
+                    </span>
+                </div>
+            </a>
+
+            <!-- پنل اولیا -->
+            <a class="role-card parent" href="../parent-review/dashboard.html">
+                <div class="illustration">
+                    <div class="person-art">
+                        <img
+                            src="./assets/images/download%20(7).png"
+                            alt="اولیا"
+                        >
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <h2>اولیا</h2>
+                    <p>ورود به پنل والدین<br>و پیگیری امور فرزندان</p>
+                    <span class="enter-button">
+                        <span class="arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span>
+                        ورود به پنل اولیا
+                    </span>
+                </div>
+            </a>
+
+            <!-- پنل مدیریت -->
+            <a class="role-card admin" href="./pages/admin/dashboard.html">
+                <div class="illustration">
+                    <div class="person-art">
+                        <img
+                            src="./assets/images/Professional%20Educator%20at%20Laptop.png"
+                            alt="مدیر مدرسه"
+                        >
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <h2>مدیریت مدرسه</h2>
+                    <p>ورود به پنل مدیریت<br>مدیریت امور مدرسه</p>
+                    <span class="enter-button">
+                        <span class="arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span>
+                        ورود به پنل مدیریت
+                    </span>
+                </div>
+            </a>
+
+        </section>
+    </main>
+
+    <div class="help-modal" id="helpModal">
+        <div class="help-box">
+            <h3>راهنمای ورود به سامانه</h3>
+            <p>
+                اگر مدیر مدرسه هستید، گزینه مدیریت مدرسه را انتخاب کنید.
+                دانش‌آموزان از پنل دانش‌آموز و والدین از پنل اولیا وارد می‌شوند.
+            </p>
+            <button class="close-help" id="closeHelp" type="button">
+                متوجه شدم
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const helpModal = document.getElementById("helpModal");
+
+const moonIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const sunIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+document.getElementById("helpButton").addEventListener("click", () => {
+    helpModal.classList.add("show");
+});
+
+document.getElementById("closeHelp").addEventListener("click", () => {
+    helpModal.classList.remove("show");
+});
+
+helpModal.addEventListener("click", event => {
+    if (event.target === helpModal) {
+        helpModal.classList.remove("show");
+    }
+});
+
+document.getElementById("themeButton").addEventListener("click", event => {
+    document.body.classList.toggle("dark-mode");
+
+    const dark = document.body.classList.contains("dark-mode");
+
+    document.body.style.background = dark ? "#263943" : "";
+    document.body.style.color = dark ? "#fff" : "";
+
+    event.currentTarget.innerHTML = dark ? sunIcon : moonIcon;
+});
+</script>
+
+</body>
+</html>

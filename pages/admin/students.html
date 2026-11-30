@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت دانش‌آموزان | سامانه مدیریت مدرسه</title>
+    <link rel="stylesheet" href="../../css/components.css">
+
+    <style>
+        body[data-role="admin"][data-page="students"] {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)),
+        url("../../assets/images/Modern Navy and Orange Abstract Dashboard Background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+        .page-title {
+            margin-bottom: 24px;
+        }
+
+        .page-title h1 {
+            font-size: 24px;
+            margin: 0 0 8px;
+        }
+
+        .page-title p {
+            color: #7b858c;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .student-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .student-card, .student-table-card {
+            background: white;
+            border: 1px solid rgba(48,56,65,.07);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 18px rgba(48,56,65,.04);
+        }
+
+        .student-card span {
+            color: #7b858c;
+            font-size: 13px;
+        }
+
+        .student-card h2 {
+            margin: 12px 0 0;
+            font-size: 25px;
+        }
+
+        .student-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .student-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .student-filters input,
+        .student-filters select {
+            min-width: 150px;
+            padding: 11px 13px;
+            border: 1px solid #e1e5e5;
+            border-radius: 10px;
+            background: white;
+            outline: none;
+        }
+
+        .student-filters input:focus,
+        .student-filters select:focus {
+            border-color: #76ABAE;
+        }
+
+        .add-student {
+            background: #FF5722;
+            color: white;
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+            text-align: right;
+        }
+
+        .student-table th {
+            background: #f5f7f6;
+            color: #68747a;
+            font-size: 12px;
+            padding: 15px 12px;
+            white-space: nowrap;
+        }
+
+        .student-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        .student-table tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .student-name {
+            font-weight: 600;
+        }
+
+        .student-code {
+            color: #7b858c;
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #e7f4ed;
+            color: #268451;
+            font-size: 11px;
+        }
+
+        .actions {
+            color: #76ABAE;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .table-heading {
+            margin: 0 0 18px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 750px) {
+            .student-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .student-toolbar {
+                align-items: stretch;
+            }
+
+            .student-filters {
+                flex-direction: column;
+            }
+
+            .student-filters input,
+            .student-filters select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body data-role="admin" data-page="students">
+
+    <div class="page-title">
+        <h1>مدیریت دانش‌آموزان 👨‍🎓</h1>
+        <p>اطلاعات دانش‌آموزان مدرسه را مشاهده و مدیریت کنید.</p>
+    </div>
+
+    <section class="student-stats">
+        <article class="student-card">
+            <span>کل دانش‌آموزان</span>
+            <h2>۱٬۲۴۸</h2>
+        </article>
+
+        <article class="student-card">
+            <span>دانش‌آموزان فعال</span>
+            <h2>۱٬۲۰۵</h2>
+        </article>
+
+        <article class="student-card">
+            <span>ثبت‌نام‌های جدید</span>
+            <h2>۴۳</h2>
+        </article>
+    </section>
+
+    <section class="student-table-card">
+
+        <div class="student-toolbar">
+            <div class="student-filters">
+                <input type="search" placeholder="جست‌وجوی نام یا کد دانش‌آموزی">
+
+                <select>
+                    <option>همه پایه‌ها</option>
+                    <option>پایه هفتم</option>
+                    <option>پایه هشتم</option>
+                    <option>پایه نهم</option>
+                    <option>پایه دهم</option>
+                    <option>پایه یازدهم</option>
+                    <option>پایه دوازدهم</option>
+                </select>
+
+                <select>
+                    <option>همه کلاس‌ها</option>
+                    <option>کلاس الف</option>
+                    <option>کلاس ب</option>
+                    <option>کلاس ج</option>
+                </select>
+            </div>
+
+            <button class="add-student" type="button">
+                + افزودن دانش‌آموز
+            </button>
+        </div>
+
+        <h3 class="table-heading">فهرست دانش‌آموزان</h3>
+
+        <div class="table-wrapper">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>ردیف</th>
+                        <th>نام دانش‌آموز</th>
+                        <th>کد دانش‌آموزی</th>
+                        <th>پایه</th>
+                        <th>کلاس</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>۱</td>
+                        <td class="student-name">علی محمدی</td>
+                        <td class="student-code">۱۴۰۵۰۰۱</td>
+                        <td>دهم</td>
+                        <td>الف</td>
+                        <td><span class="status">فعال</span></td>
+                        <td class="actions">مشاهده | ویرایش</td>
+                    </tr>
+
+                    <tr>
+                        <td>۲</td>
+                        <td class="student-name">سارا احمدی</td>
+                        <td class="student-code">۱۴۰۵۰۰۲</td>
+                        <td>یازدهم</td>
+                        <td>ب</td>
+                        <td><span class="status">فعال</span></td>
+                        <td class="actions">مشاهده | ویرایش</td>
+                    </tr>
+
+                    <tr>
+                        <td>۳</td>
+                        <td class="student-name">محمد رضایی</td>
+                        <td class="student-code">۱۴۰۵۰۰۳</td>
+                        <td>نهم</td>
+                        <td>ج</td>
+                        <td><span class="status">فعال</span></td>
+                        <td class="actions">مشاهده | ویرایش</td>
+                    </tr>
+
+                    <tr>
+                        <td>۴</td>
+                        <td class="student-name">نگار کریمی</td>
+                        <td class="student-code">۱۴۰۵۰۰۴</td>
+                        <td>دهم</td>
+                        <td>ب</td>
+                        <td><span class="status">فعال</span></td>
+                        <td class="actions">مشاهده | ویرایش</td>
+                    </tr>
+
+                    <tr>
+                        <td>۵</td>
+                        <td class="student-name">امیر حسینی</td>
+                        <td class="student-code">۱۴۰۵۰۰۵</td>
+                        <td>دوازدهم</td>
+                        <td>الف</td>
+                        <td><span class="status">فعال</span></td>
+                        <td class="actions">مشاهده | ویرایش</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <script src="../../js/shared/menus.js"></script>
+    <script src="../../js/shared/layout.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تکالیف | سامانه مدرسه</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m2 10 10-5 10 5-10 5-10-5Z" />
+                        <path d="M6 12v5c3 2 9 2 12 0v-5" />
+                        <path d="M22 10v6" />
+                    </svg>
+                </div>
+                <div>
+                    <h2>مدرسه هوشمند</h2>
+                    <span>سامانه مدیریت آموزشی</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">منوی اصلی</div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link"><span>▦</span><span>داشبورد</span></a>
+                <a href="profile.html" class="nav-link"><span>♙</span><span>پروفایل من</span></a>
+                <a href="grades.html" class="nav-link"><span>▥</span><span>نمرات</span></a>
+                <a href="schedule.html" class="nav-link"><span>▦</span><span>برنامه هفتگی</span></a>
+                <a href="assignments.html" class="nav-link active"><span>▤</span><span>تکالیف</span></a>
+                <a href="attendance.html" class="nav-link"><span>☑</span><span>حضور و غیاب</span></a>
+                <a href="exams.html" class="nav-link"><span>▧</span><span>امتحانات</span></a>
+                <a href="announcements.html" class="nav-link"><span>♢</span><span>اطلاعیه‌ها</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link"><span>⚙</span><span>تنظیمات</span></a>
+                <a href="help.html" class="nav-link"><span>?</span><span>راهنما</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="page-heading">
+                    <h1>تکالیف من</h1>
+                    <p>مدیریت تکالیف و پیگیری زمان تحویل آن‌ها</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="profile-summary">
+                        <div class="avatar">ش</div>
+                        <div>
+                            <strong>شیدا شیرنی</strong>
+                            <span>دانش‌آموز</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+
+                <p class="page-note">اطلاعات و تکالیف زیر صرفاً نمونه نمایشی هستند.</p>
+
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon turquoise">▤</div>
+                        <div>
+                            <span>کل تکالیف</span>
+                            <strong>۱۲</strong>
+                            <small>این نیمسال</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">◷</div>
+                        <div>
+                            <span>در انتظار انجام</span>
+                            <strong>۳</strong>
+                            <small>تکالیف باقی‌مانده</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">✓</div>
+                        <div>
+                            <span>انجام‌شده</span>
+                            <strong>۸</strong>
+                            <small>تکالیف تکمیل‌شده</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">!</div>
+                        <div>
+                            <span>عقب‌افتاده</span>
+                            <strong>۱</strong>
+                            <small>نیازمند پیگیری</small>
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="inner-page-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>فهرست تکالیف</h3>
+                            <p>تکالیف و فعالیت‌های آموزشی شما</p>
+                        </div>
+                        <span class="page-badge warning">۳ تکلیف فعال</span>
+                    </div>
+
+                    <div class="page-list">
+
+                        <div class="page-list-item">
+                            <div class="task-icon">∑</div>
+                            <div class="task-info">
+                                <strong>حل تمرین فصل سوم ریاضی</strong>
+                                <span>درس ریاضی | دبیر: آقای احمدی</span>
+                                <span>مهلت تحویل: ۱۴۰۵/۰۹/۰۵</span>
+                            </div>
+                            <span class="status pending">در انتظار انجام</span>
+                        </div>
+
+                        <div class="page-list-item">
+                            <div class="task-icon">⚗</div>
+                            <div class="task-info">
+                                <strong>گزارش آزمایش شیمی</strong>
+                                <span>درس شیمی | دبیر: آقای محمدی</span>
+                                <span>مهلت تحویل: ۱۴۰۵/۰۹/۰۷</span>
+                            </div>
+                            <span class="status pending">در انتظار انجام</span>
+                        </div>
+
+                        <div class="page-list-item">
+                            <div class="task-icon">▤</div>
+                            <div class="task-info">
+                                <strong>تحقیق درباره زیست‌بوم‌ها</strong>
+                                <span>درس زیست‌شناسی | دبیر: خانم کریمی</span>
+                                <span>مهلت تحویل: ۱۴۰۵/۰۹/۰۱</span>
+                            </div>
+                            <span class="status pending">عقب‌افتاده</span>
+                        </div>
+
+                        <div class="page-list-item">
+                            <div class="task-icon">A</div>
+                            <div class="task-info">
+                                <strong>تمرین واژگان درس پنجم</strong>
+                                <span>درس زبان انگلیسی | دبیر: آقای مرادی</span>
+                                <span>تحویل: ۱۴۰۵/۰۸/۲۸</span>
+                            </div>
+                            <span class="page-badge success">انجام‌شده</span>
+                        </div>
+
+                        <div class="page-list-item">
+                            <div class="task-icon">▣</div>
+                            <div class="task-info">
+                                <strong>خلاصه‌نویسی درس چهارم</strong>
+                                <span>درس ادبیات فارسی | دبیر: خانم موسوی</span>
+                                <span>تحویل: ۱۴۰۵/۰۸/۲۶</span>
+                            </div>
+                            <span class="page-badge success">انجام‌شده</span>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="inner-page-card">
+                    <h3 class="inner-page-title">راهنمای تکالیف</h3>
+
+                    <div class="page-list">
+                        <div class="page-list-item">
+                            <div class="stat-icon orange">!</div>
+                            <div>
+                                <strong>تکالیف در انتظار انجام</strong>
+                                <p>برای جلوگیری از تأخیر، تکالیف را پیش از مهلت مقرر تکمیل کنید.</p>
+                            </div>
+                        </div>
+
+                        <div class="page-list-item">
+                            <div class="stat-icon turquoise">✓</div>
+                            <div>
+                                <strong>تکالیف انجام‌شده</strong>
+                                <p>تکالیف تکمیل‌شده در فهرست سوابق شما نمایش داده می‌شوند.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <footer class="page-footer">
+                <span>سامانه مدیریت مدرسه</span>
+                <span>تمامی حقوق محفوظ است © ۱۴۰۵</span>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

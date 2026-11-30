@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت معلمان | سامانه مدیریت مدرسه</title>
+    <link rel="stylesheet" href="../../css/components.css">
+
+    <style>
+        body[data-role="admin"][data-page="teachers"] {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)),
+                url("../../assets/images/Modern Education Dashboard Background.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .page-title { margin-bottom: 24px; }
+        .page-title h1 { font-size: 24px; margin: 0 0 8px; }
+        .page-title p { color: #7b858c; font-size: 13px; margin: 0; }
+
+        .teacher-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .teacher-card, .teacher-table-card {
+            background: white;
+            border: 1px solid rgba(48,56,65,.07);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 18px rgba(48,56,65,.04);
+        }
+
+        /* کارت معلمان فعال */
+        .teacher-active-card {
+            background:
+                linear-gradient(rgba(23,55,70,.30), rgba(23,55,70,.30)),
+                url("../../assets/images/8b3d70e2-b643-4148-ba2d-0d8d9f751937.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+        }
+
+        /* کارت تخصص های آموزشی */
+        .teacher-specialty-card {
+            background:
+                linear-gradient(rgba(23,55,70,.30), rgba(23,55,70,.30)),
+                url("../../assets/images/Modern Educational Supplies Banner.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+        }
+
+        .teacher-card span { color: #7b858c; font-size: 13px; }
+        .teacher-card h2 { margin: 12px 0 0; font-size: 25px; }
+
+        .teacher-active-card span,
+        .teacher-active-card h2,
+        .teacher-specialty-card span,
+        .teacher-specialty-card h2 {
+            color: white;
+        }
+
+        .teacher-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .teacher-filters {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            flex-wrap: wrap;
+        }
+
+        .teacher-filters input,
+        .teacher-filters select {
+            min-width: 150px;
+            padding: 11px 13px;
+            border: 1px solid #e1e5e5;
+            border-radius: 10px;
+            background: white;
+            outline: none;
+        }
+
+        .teacher-filters input:focus,
+        .teacher-filters select:focus {
+            border-color: #76ABAE;
+        }
+
+        .add-teacher {
+            background: #FF5722;
+            color: white;
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .teacher-table-wrapper { width: 100%; overflow-x: auto; }
+
+        .teacher-table {
+            width: 100%;
+            min-width: 720px;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        .teacher-table th {
+            background: #f5f7f6;
+            color: #68747a;
+            font-size: 12px;
+            padding: 15px 12px;
+            white-space: nowrap;
+        }
+
+        .teacher-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        .teacher-table tr:last-child td { border-bottom: 0; }
+        .teacher-name { font-weight: 600; }
+
+        .teacher-code {
+            color: #7b858c;
+            font-size: 12px;
+        }
+
+        .teacher-status {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #e7f4ed;
+            color: #268451;
+            font-size: 11px;
+        }
+
+        .teacher-actions {
+            color: #76ABAE;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .table-heading { margin: 0 0 18px; font-size: 16px; }
+
+        @media(max-width:750px) {
+            .teacher-stats { grid-template-columns: 1fr; }
+            .teacher-toolbar { align-items: stretch; }
+            .teacher-filters { flex-direction: column; }
+            .teacher-filters input,
+            .teacher-filters select { width: 100%; }
+        }
+        
+.teacher-total-card {
+    background:
+        linear-gradient(rgba(23, 55, 70, 0.15), rgba(23, 55, 70, 0.15)),
+        url("../../assets/images/Modern Education Desk Banner.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+.teacher-total-card span,
+.teacher-total-card h2 {
+    color: white;
+}
+
+
+.teacher-total-card span,
+.teacher-total-card h2 {
+    color: white;
+}
+    </style>
+</head>
+
+<body data-role="admin" data-page="teachers">
+
+    <div class="page-title">
+        <h1>مدیریت معلمان 👩‍🏫</h1>
+        <p>اطلاعات و وضعیت فعالیت معلمان مدرسه را مدیریت کنید.</p>
+    </div>
+
+    <section class="teacher-stats">
+        <article class="teacher-card teacher-total-card">
+    <span>کل معلمان</span>
+    <h2>۸۶</h2>
+</article>
+
+        <article class="teacher-card teacher-active-card">
+            <span>معلمان فعال</span>
+            <h2>۸۲</h2>
+        </article>
+
+        <article class="teacher-card teacher-specialty-card">
+            <span>تخصص‌های آموزشی</span>
+            <h2>۱۲</h2>
+        </article>
+    </section>
+
+    <section class="teacher-table-card">
+
+        <div class="teacher-toolbar">
+            <div class="teacher-filters">
+                <input type="search" placeholder="جست‌وجوی نام یا کد پرسنلی">
+
+                <select>
+                    <option>همه تخصص‌ها</option>
+                    <option>ریاضی</option>
+                    <option>علوم تجربی</option>
+                    <option>ادبیات فارسی</option>
+                    <option>زبان انگلیسی</option>
+                    <option>فیزیک</option>
+                    <option>شیمی</option>
+                </select>
+
+                <select>
+                    <option>همه وضعیت‌ها</option>
+                    <option>فعال</option>
+                    <option>غیرفعال</option>
+                </select>
+            </div>
+
+            <button class="add-teacher" type="button">
+                + افزودن معلم
+            </button>
+        </div>
+
+        <h3 class="table-heading">فهرست معلمان</h3>
+
+        <div class="teacher-table-wrapper">
+            <table class="teacher-table">
+                <thead>
+                    <tr>
+                        <th>ردیف</th>
+                        <th>نام معلم</th>
+                        <th>کد پرسنلی</th>
+                        <th>تخصص</th>
+                        <th>پایه تدریس</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>۱</td>
+                        <td class="teacher-name">مریم احمدی</td>
+                        <td class="teacher-code">۱۰۰۱</td>
+                        <td>ریاضی</td>
+                        <td>هفتم تا نهم</td>
+                        <td><span class="teacher-status">فعال</span></td>
+                        <td class="teacher-actions">مشاهده | ویرایش</td>
+                    </tr>
+
+                    <tr>
+                        <td>۲</td>
+                        <td class="teacher-name">علی رضایی</td>
+                        <td class="teacher-code">۱۰۰۲</td>
+                        <td>فیزیک</td>
+                        <td>دهم تا دوازدهم</td>
+                        <td><span class="teacher-status">فعال</span></td>
+                        <td class="teacher-actions">مشاهده | ویرایش</td>
+                    </tr>
+
+                    <tr>
+                        <td>۳</td>
+                        <td class="teacher-name">زهرا کریمی</td>
+                        <td class="teacher-code">۱۰۰۳</td>
+                        <td>ادبیات فارسی</td>
+                        <td>هفتم تا دوازدهم</td>
+                        <td><span class="teacher-status">فعال</span></td>
+                        <td class="teacher-actions">مشاهده | ویرایش</td>
+                    </tr>
+
+                    <tr>
+                        <td>۴</td>
+                        <td class="teacher-name">محمد حسینی</td>
+                        <td class="teacher-code">۱۰۰۴</td>
+                        <td>شیمی</td>
+                        <td>دهم تا دوازدهم</td>
+                        <td><span class="teacher-status">فعال</span></td>
+                        <td class="teacher-actions">مشاهده | ویرایش</td>
+                    </tr>
+
+                    <tr>
+                        <td>۵</td>
+                        <td class="teacher-name">نگار محمدی</td>
+                        <td class="teacher-code">۱۰۰۵</td>
+                        <td>زبان انگلیسی</td>
+                        <td>هفتم تا نهم</td>
+                        <td><span class="teacher-status">فعال</span></td>
+                        <td class="teacher-actions">مشاهده | ویرایش</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <script src="../../js/shared/menus.js"></script>
+    <script src="../../js/shared/layout.js"></script>
+
+</body>
+</html>
