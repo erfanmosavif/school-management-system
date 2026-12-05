@@ -41,7 +41,7 @@
                 <div class="parent-profile">
                     <div class="parent-avatar">م</div>
                     <div>
-                        <strong>مریم احمدی</strong>
+                        <strong id="parentName">مریم احمدی</strong>
                         <p>والد دانش‌آموز</p>
                     </div>
                 </div>
@@ -132,8 +132,8 @@
 
                     <div class="student-profile">
                         <div class="student-avatar">👩🏻‍🎓</div>
-                        <h3>آرین محمدی</h3>
-                        <p>پایه هشتم | کلاس ۸/۲</p>
+                        <h3 id="studentName">آرین محمدی</h3>
+                        <p><span id="studentGrade">پایه هشتم</span> | <span id="studentClass">کلاس ۸/۲</span></p>
                     </div>
 
                     <div class="student-details">
@@ -143,7 +143,7 @@
                         </div>
                         <div>
                             <span>شماره دانش‌آموزی</span>
-                            <strong>۱۲۳۴۵</strong>
+                            <strong id="studentCode">۱۲۳۴۵</strong>
                         </div>
                         <div>
                             <span>وضعیت تحصیلی</span>
@@ -213,6 +213,7 @@
                     <a href="contact.html" class="parent-action-link">
                         ارتباط با مدرسه
                     </a>
+                    <button id="logoutButton" type="button">خروج از حساب</button>
                 </div>
 
             </section>
@@ -223,6 +224,6 @@
 
         </main>
     </div>
-
+    <script src="../../js/parent/parent.js"></script>
 </body>
 </html>

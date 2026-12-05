@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمون‌ها | پنل اولیا</title>
+    <link rel="stylesheet" href="../../css/panels/parent.css">
+
+    <style>
+        .exam-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .exam-tools input,
+        .exam-tools select,
+        .exam-edit-form input,
+        .exam-edit-form select {
+            padding: 10px;
+            border: 1px solid #d5dbe5;
+            border-radius: 8px;
+            font-family: inherit;
+            min-width: 180px;
+        }
+
+        .exam-tools input {
+            flex: 1;
+        }
+
+        .exams-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .exams-table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .exams-table th,
+        .exams-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .exams-table th {
+            background: #f5f7fb;
+        }
+
+        .exam-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .exam-status.upcoming {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .exam-status.held {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .exam-status.cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .exam-edit-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 12px;
+        }
+
+        .exam-edit-form label {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .exam-edit-form button {
+            padding: 10px 20px;
+            border: 0;
+            border-radius: 8px;
+            background: #2878c7;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .exam-message {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .exam-empty {
+            padding: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .exam-tools,
+            .exam-edit-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .exam-tools input,
+            .exam-tools select,
+            .exam-edit-form input,
+            .exam-edit-form select {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body class="parent-body">
+
+<div class="parent-layout">
+
+    <aside class="parent-sidebar">
+        <div class="parent-logo">
+            <h2>مدرسه من</h2>
+            <p>پنل مدیریت اولیا</p>
+        </div>
+
+        <nav class="parent-nav">
+            <a href="dashboard.html" class="parent-nav-link">داشبورد</a>
+            <a href="child.html" class="parent-nav-link">اطلاعات فرزند</a>
+            <a href="attendance.html" class="parent-nav-link">حضور و غیاب</a>
+            <a href="grades.html" class="parent-nav-link">نمرات و کارنامه</a>
+            <a href="timetable.html" class="parent-nav-link">برنامه هفتگی</a>
+            <a href="assignments.html" class="parent-nav-link">تکالیف</a>
+            <a href="exams.html" class="parent-nav-link active">آزمون‌ها</a>
+            <a href="announcements.html" class="parent-nav-link">اطلاعیه‌ها</a>
+            <a href="contact.html" class="parent-nav-link">ارتباط با مدرسه</a>
+        </nav>
+    </aside>
+
+    <main class="parent-main">
+
+        <header class="parent-dashboard-header">
+            <div>
+                <h1>آزمون‌های دانش‌آموز</h1>
+                <p>برنامه آزمون‌ها و نتایج امتحانات</p>
+            </div>
+
+            <div class="parent-profile">
+                <div class="parent-avatar">م</div>
+                <div>
+                    <strong id="parentName">والد دانش‌آموز</strong>
+                    <p>والد دانش‌آموز</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="parent-welcome">
+            <div class="parent-welcome-text">
+                <h2>برنامه امتحانات <span id="studentName">دانش‌آموز</span></h2>
+                <p>از این بخش می‌توانید زمان آزمون‌ها و وضعیت برگزاری آن‌ها را پیگیری کنید.</p>
+            </div>
+            <div class="parent-welcome-icon">📝</div>
+        </section>
+
+        <section class="parent-quick">
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">📚</span>
+                <h3>کل آزمون‌ها</h3>
+                <strong id="totalExams">۰</strong>
+                <p>در این دوره تحصیلی</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">📅</span>
+                <h3>آزمون‌های پیش‌رو</h3>
+                <strong id="upcomingExams">۰</strong>
+                <p>در انتظار برگزاری</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">✅</span>
+                <h3>برگزارشده</h3>
+                <strong id="heldExams">۰</strong>
+                <p>به پایان رسیده</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">📊</span>
+                <h3>میانگین نمرات</h3>
+                <strong id="averageExamGrade">---</strong>
+                <p>از ۲۰ نمره</p>
+            </article>
+
+        </section>
+
+        <section class="parent-panel">
+
+            <div class="parent-panel-heading">
+                <h2>برنامه آزمون‌ها</h2>
+                <span id="studentClassInfo">اطلاعات کلاس</span>
+            </div>
+
+            <div class="exam-tools">
+                <input
+                    type="search"
+                    id="examSearch"
+                    placeholder="جست‌وجوی نام درس...">
+
+                <select id="examFilter">
+                    <option value="all">همه آزمون‌ها</option>
+                    <option value="upcoming">پیش‌رو</option>
+                    <option value="held">برگزارشده</option>
+                    <option value="cancelled">لغوشده</option>
+                </select>
+            </div>
+
+            <div class="exams-table-wrapper">
+                <table class="exams-table">
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>نام درس</th>
+                            <th>تاریخ آزمون</th>
+                            <th>ساعت</th>
+                            <th>محدوده امتحان</th>
+                            <th>وضعیت</th>
+                            <th>نمره</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="examsTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="parent-panel">
+            <div class="parent-panel-heading">
+                <h2>ثبت یا ویرایش نتیجه آزمون</h2>
+            </div>
+
+            <form id="examEditForm" class="exam-edit-form">
+                <label>
+                    انتخاب آزمون
+                    <select id="editExam" required></select>
+                </label>
+
+                <label>
+                    وضعیت آزمون
+                    <select id="editExamStatus" required>
+                        <option value="upcoming">پیش‌رو</option>
+                        <option value="held">برگزارشده</option>
+                        <option value="cancelled">لغوشده</option>
+                    </select>
+                </label>
+
+                <label>
+                    نمره (از ۲۰)
+                    <input
+                        type="number"
+                        id="editExamGrade"
+                        min="0"
+                        max="20"
+                        step="0.25"
+                        placeholder="مثلاً ۱۸.۵">
+                </label>
+
+                <button type="submit">ذخیره تغییرات</button>
+            </form>
+
+            <p id="examMessage" class="exam-message" role="status"></p>
+        </section>
+
+        <section class="parent-panel exam-description">
+            <div class="parent-panel-heading">
+                <h2>نکات مهم آزمون‌ها</h2>
+            </div>
+
+            <ul>
+                <li>دانش‌آموز باید پیش از شروع آزمون در مدرسه حضور داشته باشد.</li>
+                <li>همراه داشتن وسایل مورد نیاز هر درس ضروری است.</li>
+                <li>تاریخ و ساعت آزمون‌ها را به‌صورت مرتب بررسی کنید.</li>
+                <li>در صورت تغییر برنامه، اطلاعیه جدید مدرسه را مطالعه کنید.</li>
+            </ul>
+        </section>
+
+        <footer class="parent-footer">
+            <p>تمام حقوق متعلق به سامانه مدیریت مدرسه است.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../../js/parent/parent.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const selectedChild = JSON.parse(
+        sessionStorage.getItem("selectedChild") || "null"
+    );
+
+    const studentCode = selectedChild ? selectedChild.studentCode : "demo";
+    const storageKey = "parentExams_" + studentCode;
+
+    const defaultExams = [
+        {
+            id: 1,
+            subject: "ریاضی",
+            date: "۱۴۰۵/۰۹/۰۵",
+            time: "۸:۰۰",
+            range: "فصل اول و دوم",
+            status: "upcoming",
+            grade: null
+        },
+        {
+            id: 2,
+            subject: "علوم",
+            date: "۱۴۰۵/۰۹/۰۸",
+            time: "۱۰:۰۰",
+            range: "فصل سوم و چهارم",
+            status: "upcoming",
+            grade: null
+        },
+        {
+            id: 3,
+            subject: "فارسی",
+            date: "۱۴۰۵/۰۹/۱۰",
+            time: "۸:۰۰",
+            range: "درس اول تا پنجم",
+            status: "upcoming",
+            grade: null
+        },
+        {
+            id: 4,
+            subject: "زبان انگلیسی",
+            date: "۱۴۰۵/۰۸/۲۰",
+            time: "۹:۰۰",
+            range: "درس اول و دوم",
+            status: "held",
+            grade: 19
+        },
+        {
+            id: 5,
+            subject: "مطالعات اجتماعی",
+            date: "۱۴۰۵/۰۸/۱۸",
+            time: "۱۰:۰۰",
+            range: "درس اول تا چهارم",
+            status: "held",
+            grade: 18
+        },
+        {
+            id: 6,
+            subject: "قرآن",
+            date: "۱۴۰۵/۰۸/۱۵",
+            time: "۸:۰۰",
+            range: "درس اول تا سوم",
+            status: "cancelled",
+            grade: null
+        }
+    ];
+
+    let exams = JSON.parse(localStorage.getItem(storageKey) || "null");
+
+    if (!Array.isArray(exams)) {
+        exams = defaultExams;
+        saveExams();
+    }
+
+    const tableBody = document.getElementById("examsTableBody");
+    const searchInput = document.getElementById("examSearch");
+    const filterSelect = document.getElementById("examFilter");
+    const editSelect = document.getElementById("editExam");
+    const editForm = document.getElementById("examEditForm");
+    const message = document.getElementById("examMessage");
+
+    const statusLabels = {
+        upcoming: "پیش‌رو",
+        held: "برگزارشده",
+        cancelled: "لغوشده"
+    };
+
+    function saveExams() {
+        localStorage.setItem(storageKey, JSON.stringify(exams));
+    }
+
+    function updateStats() {
+        const upcoming = exams.filter(item => item.status === "upcoming").length;
+        const held = exams.filter(item => item.status === "held").length;
+
+        const gradedExams = exams.filter(function (item) {
+            return item.status === "held" &&
+                item.grade !== null &&
+                item.grade !== "" &&
+                Number.isFinite(Number(item.grade));
+        });
+
+        const average = gradedExams.length
+            ? gradedExams.reduce((sum, item) => sum + Number(item.grade), 0) / gradedExams.length
+            : null;
+
+        document.getElementById("totalExams").textContent = exams.length;
+        document.getElementById("upcomingExams").textContent = upcoming;
+        document.getElementById("heldExams").textContent = held;
+        document.getElementById("averageExamGrade").textContent =
+            average === null ? "---" : average.toFixed(2);
+    }
+
+    function updateEditOptions() {
+        const previousValue = editSelect.value;
+        editSelect.innerHTML = "";
+
+        exams.forEach(function (exam) {
+            const option = document.createElement("option");
+            option.value = exam.id;
+            option.textContent = exam.subject + " - " + exam.date;
+            editSelect.appendChild(option);
+        });
+
+        if (exams.some(item => String(item.id) === previousValue)) {
+            editSelect.value = previousValue;
+        }
+    }
+
+    function renderExams() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        const selectedStatus = filterSelect.value;
+
+        const filtered = exams.filter(function (exam) {
+            const matchesSearch = exam.subject.toLowerCase().includes(searchText);
+            const matchesStatus =
+                selectedStatus === "all" || exam.status === selectedStatus;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        tableBody.innerHTML = "";
+
+        if (filtered.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 8;
+            cell.className = "exam-empty";
+            cell.textContent = "آزمونی با این مشخصات پیدا نشد.";
+            row.appendChild(cell);
+            tableBody.appendChild(row);
+            return;
+        }
+
+        filtered.forEach(function (exam, index) {
+            const row = document.createElement("tr");
+
+            const values = [
+                index + 1,
+                exam.subject,
+                exam.date,
+                exam.time,
+                exam.range
+            ];
+
+            values.forEach(function (value) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const statusCell = document.createElement("td");
+            const statusSpan = document.createElement("span");
+            statusSpan.className = "exam-status " + exam.status;
+            statusSpan.textContent = statusLabels[exam.status] || "نامشخص";
+            statusCell.appendChild(statusSpan);
+            row.appendChild(statusCell);
+
+            const gradeCell = document.createElement("td");
+            gradeCell.textContent =
+                exam.grade === null || exam.grade === "" ? "---" : exam.grade;
+            row.appendChild(gradeCell);
+
+            const actionCell = document.createElement("td");
+            const editButton = document.createElement("button");
+
+            editButton.type = "button";
+            editButton.textContent = "ویرایش";
+            editButton.style.cssText =
+                "padding:7px 12px;border:0;border-radius:6px;background:#2878c7;color:white;cursor:pointer;font-family:inherit;";
+
+            editButton.addEventListener("click", function () {
+                editSelect.value = exam.id;
+                document.getElementById("editExamStatus").value = exam.status;
+                document.getElementById("editExamGrade").value =
+                    exam.grade === null ? "" : exam.grade;
+
+                editForm.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            });
+
+            actionCell.appendChild(editButton);
+            row.appendChild(actionCell);
+
+            tableBody.appendChild(row);
+        });
+    }
+
+    editForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const selectedId = Number(editSelect.value);
+        const newStatus = document.getElementById("editExamStatus").value;
+        const gradeInput = document.getElementById("editExamGrade").value.trim();
+
+        const exam = exams.find(item => item.id === selectedId);
+
+        if (!exam) {
+            message.textContent = "لطفاً یک آزمون معتبر انتخاب کنید.";
+            message.style.color = "red";
+            return;
+        }
+
+        if (gradeInput !== "" &&
+            (!Number.isFinite(Number(gradeInput)) ||
+             Number(gradeInput) < 0 ||
+             Number(gradeInput) > 20)) {
+            message.textContent = "نمره باید عددی بین صفر تا ۲۰ باشد.";
+            message.style.color = "red";
+            return;
+        }
+
+        if (newStatus !== "held" && gradeInput !== "") {
+            message.textContent = "برای آزمون پیش‌رو یا لغوشده نمی‌توان نمره ثبت کرد.";
+            message.style.color = "red";
+            return;
+        }
+
+        exam.status = newStatus;
+        exam.grade = newStatus === "held" && gradeInput !== ""
+            ? Number(gradeInput)
+            : null;
+
+        saveExams();
+        updateStats();
+        updateEditOptions();
+        renderExams();
+
+        message.textContent = "اطلاعات آزمون با موفقیت ذخیره شد.";
+        message.style.color = "green";
+    });
+
+    searchInput.addEventListener("input", renderExams);
+    filterSelect.addEventListener("change", renderExams);
+
+    if (selectedChild) {
+        document.getElementById("studentName").textContent = selectedChild.name;
+
+        document.getElementById("studentClassInfo").textContent =
+            selectedChild.grade + " | " + selectedChild.className;
+    }
+
+    updateStats();
+    updateEditOptions();
+    renderExams();
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اطلاعیه‌ها | پنل اولیا</title>
+    <link rel="stylesheet" href="../../css/panels/parent.css">
+
+    <style>
+        .announcement-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .announcement-tools input,
+        .announcement-tools select {
+            padding: 10px;
+            border: 1px solid #d5dbe5;
+            border-radius: 8px;
+            font-family: inherit;
+            min-width: 180px;
+        }
+
+        .announcement-tools input {
+            flex: 1;
+        }
+
+        .announcement-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .announcement-card {
+            padding: 18px;
+            border: 1px solid #e5e9f0;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .announcement-card.unread {
+            border-right: 4px solid #2878c7;
+        }
+
+        .announcement-top,
+        .announcement-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .announcement-category {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .announcement-category.urgent {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .announcement-category.education {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .announcement-category.event {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .announcement-category.general {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .announcement-date,
+        .announcement-footer {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .announcement-card h3 {
+            margin: 15px 0 10px;
+        }
+
+        .announcement-card p {
+            line-height: 2;
+        }
+
+        .announcement-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .announcement-actions button {
+            padding: 8px 13px;
+            border: 0;
+            border-radius: 7px;
+            background: #2878c7;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .announcement-actions button.read-button {
+            background: #e9eef5;
+            color: #34445a;
+        }
+
+        .announcement-empty {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .announcement-unread-count {
+            color: #2878c7;
+            font-weight: bold;
+        }
+
+        .announcement-dialog {
+            width: min(90%, 550px);
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 0;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 8px 35px #0002;
+        }
+
+        .announcement-dialog::backdrop {
+            background: #0007;
+        }
+
+        .announcement-dialog h2 {
+            margin-top: 0;
+        }
+
+        .announcement-dialog p {
+            line-height: 2;
+        }
+
+        .announcement-dialog button {
+            padding: 9px 18px;
+            border: 0;
+            border-radius: 7px;
+            background: #2878c7;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        @media (max-width: 600px) {
+            .announcement-tools {
+                flex-direction: column;
+            }
+
+            .announcement-tools input,
+            .announcement-tools select {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body class="parent-body">
+
+<div class="parent-layout">
+
+    <aside class="parent-sidebar">
+        <div class="parent-logo">
+            <h2>مدرسه من</h2>
+            <p>پنل مدیریت اولیا</p>
+        </div>
+
+        <nav class="parent-nav">
+            <a href="dashboard.html" class="parent-nav-link">داشبورد</a>
+            <a href="child.html" class="parent-nav-link">اطلاعات فرزند</a>
+            <a href="attendance.html" class="parent-nav-link">حضور و غیاب</a>
+            <a href="grades.html" class="parent-nav-link">نمرات و کارنامه</a>
+            <a href="timetable.html" class="parent-nav-link">برنامه هفتگی</a>
+            <a href="assignments.html" class="parent-nav-link">تکالیف</a>
+            <a href="exams.html" class="parent-nav-link">آزمون‌ها</a>
+            <a href="announcements.html" class="parent-nav-link active">اطلاعیه‌ها</a>
+            <a href="contact.html" class="parent-nav-link">ارتباط با مدرسه</a>
+        </nav>
+    </aside>
+
+    <main class="parent-main">
+
+        <header class="parent-dashboard-header">
+            <div>
+                <h1>اطلاعیه‌های مدرسه</h1>
+                <p>آخرین اخبار و اطلاعیه‌های مدرسه نمونه</p>
+            </div>
+
+            <div class="parent-profile">
+                <div class="parent-avatar">م</div>
+                <div>
+                    <strong id="parentName">والد دانش‌آموز</strong>
+                    <p>والد دانش‌آموز</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="parent-welcome">
+            <div class="parent-welcome-text">
+                <h2>همیشه در جریان اخبار مدرسه باشید</h2>
+                <p>اطلاعیه‌های مهم آموزشی، جلسات اولیا و مربیان و برنامه‌های مدرسه را در این بخش دنبال کنید.</p>
+            </div>
+            <div class="parent-welcome-icon">📢</div>
+        </section>
+
+        <section class="parent-quick">
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">📢</span>
+                <h3>کل اطلاعیه‌ها</h3>
+                <strong id="totalAnnouncements">۰</strong>
+                <p>اطلاعیه‌های ثبت‌شده</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">🔔</span>
+                <h3>اطلاعیه‌های مهم</h3>
+                <strong id="importantAnnouncements">۰</strong>
+                <p>نیازمند توجه والدین</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">🎓</span>
+                <h3>آموزشی</h3>
+                <strong id="educationAnnouncements">۰</strong>
+                <p>اخبار آموزشی مدرسه</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">🏫</span>
+                <h3>برنامه‌های مدرسه</h3>
+                <strong id="eventAnnouncements">۰</strong>
+                <p>جلسات و برنامه‌ها</p>
+            </article>
+
+        </section>
+
+        <section class="parent-panel">
+
+            <div class="parent-panel-heading">
+                <h2>آخرین اطلاعیه‌ها</h2>
+                <span id="unreadCount" class="announcement-unread-count">
+                    خوانده‌نشده: ۰
+                </span>
+            </div>
+
+            <div class="announcement-tools">
+                <input
+                    type="search"
+                    id="announcementSearch"
+                    placeholder="جست‌وجوی عنوان یا متن اطلاعیه...">
+
+                <select id="announcementFilter">
+                    <option value="all">همه دسته‌بندی‌ها</option>
+                    <option value="urgent">مهم</option>
+                    <option value="education">آموزشی</option>
+                    <option value="event">برنامه مدرسه</option>
+                    <option value="general">عمومی</option>
+                </select>
+
+                <select id="announcementReadFilter">
+                    <option value="all">همه اطلاعیه‌ها</option>
+                    <option value="unread">خوانده‌نشده</option>
+                    <option value="read">خوانده‌شده</option>
+                </select>
+            </div>
+
+            <div class="announcement-list" id="announcementList"></div>
+
+        </section>
+
+        <dialog id="announcementDialog" class="announcement-dialog">
+            <h2 id="dialogTitle"></h2>
+            <div id="dialogCategory"></div>
+            <p id="dialogDate"></p>
+            <p id="dialogText"></p>
+            <p id="dialogSender"></p>
+            <button type="button" id="closeAnnouncementDialog">بستن</button>
+        </dialog>
+
+        <footer class="parent-footer">
+            <p>تمام حقوق متعلق به سامانه مدیریت مدرسه است.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../../js/parent/parent.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const selectedChild = JSON.parse(
+        sessionStorage.getItem("selectedChild") || "null"
+    );
+
+    const studentCode = selectedChild ? selectedChild.studentCode : "demo";
+
+    const storageKey = "parentAnnouncements_" + studentCode;
+    const readStorageKey = "parentReadAnnouncements_" + studentCode;
+
+    const defaultAnnouncements = [
+        {
+            id: 1,
+            category: "urgent",
+            categoryTitle: "مهم",
+            date: "۱۴۰۵/۰۸/۲۷",
+            title: "برگزاری جلسه اولیا و مربیان",
+            text: "به اطلاع والدین محترم می‌رساند جلسه اولیا و مربیان روز سه‌شنبه ساعت ۱۰ صبح در سالن اجتماعات مدرسه برگزار خواهد شد. حضور والدین گرامی باعث هماهنگی بهتر در روند آموزشی دانش‌آموزان می‌شود.",
+            sender: "مدیریت مدرسه"
+        },
+        {
+            id: 2,
+            category: "education",
+            categoryTitle: "آموزشی",
+            date: "۱۴۰۵/۰۸/۲۵",
+            title: "اعلام برنامه آزمون‌های میان‌ترم",
+            text: "برنامه آزمون‌های میان‌ترم در پنل دانش‌آموزان و والدین قرار گرفته است. لطفاً برای اطلاع از تاریخ و محدوده هر آزمون، به بخش آزمون‌ها مراجعه کنید.",
+            sender: "معاونت آموزشی"
+        },
+        {
+            id: 3,
+            category: "event",
+            categoryTitle: "برنامه مدرسه",
+            date: "۱۴۰۵/۰۸/۲۲",
+            title: "برگزاری مسابقات فرهنگی و هنری",
+            text: "دانش‌آموزان علاقه‌مند می‌توانند برای شرکت در مسابقات فرهنگی و هنری به دفتر پرورشی مدرسه مراجعه کنند و نام خود را ثبت نمایند.",
+            sender: "معاونت پرورشی"
+        },
+        {
+            id: 4,
+            category: "general",
+            categoryTitle: "عمومی",
+            date: "۱۴۰۵/۰۸/۲۰",
+            title: "یادآوری پرداخت هزینه‌های مدرسه",
+            text: "والدین گرامی لطفاً برای بررسی وضعیت هزینه‌های آموزشی دانش‌آموز، به بخش مالی پنل مراجعه فرمایید.",
+            sender: "امور مالی"
+        }
+    ];
+
+    let announcements = JSON.parse(localStorage.getItem(storageKey) || "null");
+    let readIds = JSON.parse(localStorage.getItem(readStorageKey) || "[]");
+
+    if (!Array.isArray(announcements)) {
+        announcements = defaultAnnouncements;
+        saveAnnouncements();
+    }
+
+    if (!Array.isArray(readIds)) {
+        readIds = [];
+    }
+
+    const list = document.getElementById("announcementList");
+    const searchInput = document.getElementById("announcementSearch");
+    const categoryFilter = document.getElementById("announcementFilter");
+    const readFilter = document.getElementById("announcementReadFilter");
+
+    const dialog = document.getElementById("announcementDialog");
+
+    const categoryClasses = {
+        urgent: "urgent",
+        education: "education",
+        event: "event",
+        general: "general"
+    };
+
+    function saveAnnouncements() {
+        localStorage.setItem(storageKey, JSON.stringify(announcements));
+    }
+
+    function saveReadIds() {
+        localStorage.setItem(readStorageKey, JSON.stringify(readIds));
+    }
+
+    function updateStats() {
+        document.getElementById("totalAnnouncements").textContent =
+            announcements.length;
+
+        document.getElementById("importantAnnouncements").textContent =
+            announcements.filter(item => item.category === "urgent").length;
+
+        document.getElementById("educationAnnouncements").textContent =
+            announcements.filter(item => item.category === "education").length;
+
+        document.getElementById("eventAnnouncements").textContent =
+            announcements.filter(item => item.category === "event").length;
+
+        const unread = announcements.filter(
+            item => !readIds.includes(item.id)
+        ).length;
+
+        document.getElementById("unreadCount").textContent =
+            "خوانده‌نشده: " + unread;
+    }
+
+    function markAsRead(id) {
+        if (!readIds.includes(id)) {
+            readIds.push(id);
+            saveReadIds();
+        }
+
+        updateStats();
+        renderAnnouncements();
+    }
+
+    function showAnnouncementDetails(item) {
+        document.getElementById("dialogTitle").textContent = item.title;
+
+        const category = document.getElementById("dialogCategory");
+        category.textContent = item.categoryTitle;
+        category.className =
+            "announcement-category " + categoryClasses[item.category];
+
+        document.getElementById("dialogDate").textContent =
+            "تاریخ انتشار: " + item.date;
+
+        document.getElementById("dialogText").textContent = item.text;
+
+        document.getElementById("dialogSender").textContent =
+            "فرستنده: " + item.sender;
+
+        dialog.showModal();
+        markAsRead(item.id);
+    }
+
+    function renderAnnouncements() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        const selectedCategory = categoryFilter.value;
+        const selectedReadStatus = readFilter.value;
+
+        const filtered = announcements.filter(function (item) {
+
+            const matchesSearch =
+                item.title.toLowerCase().includes(searchText) ||
+                item.text.toLowerCase().includes(searchText);
+
+            const matchesCategory =
+                selectedCategory === "all" ||
+                item.category === selectedCategory;
+
+            const isRead = readIds.includes(item.id);
+
+            const matchesReadStatus =
+                selectedReadStatus === "all" ||
+                (selectedReadStatus === "read" && isRead) ||
+                (selectedReadStatus === "unread" && !isRead);
+
+            return matchesSearch && matchesCategory && matchesReadStatus;
+        });
+
+        list.innerHTML = "";
+
+        if (filtered.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "announcement-empty";
+            empty.textContent = "اطلاعیه‌ای با این مشخصات پیدا نشد.";
+            list.appendChild(empty);
+            return;
+        }
+
+        filtered.forEach(function (item) {
+            const isRead = readIds.includes(item.id);
+
+            const card = document.createElement("article");
+            card.className =
+                "announcement-card" + (isRead ? "" : " unread");
+
+            const top = document.createElement("div");
+            top.className = "announcement-top";
+
+            const category = document.createElement("span");
+            category.className =
+                "announcement-category " + categoryClasses[item.category];
+            category.textContent = item.categoryTitle;
+
+            const date = document.createElement("span");
+            date.className = "announcement-date";
+            date.textContent = item.date;
+
+            top.append(category, date);
+
+            const title = document.createElement("h3");
+            title.textContent = item.title;
+
+            const description = document.createElement("p");
+            description.textContent =
+                item.text.length > 150
+                    ? item.text.slice(0, 150) + "..."
+                    : item.text;
+
+            const footer = document.createElement("div");
+            footer.className = "announcement-footer";
+
+            const sender = document.createElement("span");
+            sender.textContent = "فرستنده: " + item.sender;
+
+            const readLabel = document.createElement("span");
+            readLabel.textContent = isRead ? "خوانده‌شده" : "خوانده‌نشده";
+
+            footer.append(sender, readLabel);
+
+            const actions = document.createElement("div");
+            actions.className = "announcement-actions";
+
+            const detailsButton = document.createElement("button");
+            detailsButton.type = "button";
+            detailsButton.textContent = "مشاهده جزئیات";
+
+            detailsButton.addEventListener("click", function () {
+                showAnnouncementDetails(item);
+            });
+
+            actions.appendChild(detailsButton);
+
+            if (!isRead) {
+                const readButton = document.createElement("button");
+                readButton.type = "button";
+                readButton.className = "read-button";
+                readButton.textContent = "علامت‌گذاری به‌عنوان خوانده‌شده";
+
+                readButton.addEventListener("click", function () {
+                    markAsRead(item.id);
+                });
+
+                actions.appendChild(readButton);
+            }
+
+            card.append(top, title, description, footer, actions);
+            list.appendChild(card);
+        });
+    }
+
+    document.getElementById("closeAnnouncementDialog")
+        .addEventListener("click", function () {
+            dialog.close();
+        });
+
+    dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+
+    searchInput.addEventListener("input", renderAnnouncements);
+    categoryFilter.addEventListener("change", renderAnnouncements);
+    readFilter.addEventListener("change", renderAnnouncements);
+
+    updateStats();
+    renderAnnouncements();
+
+});
+</script>
+
+</body>
+</html>
