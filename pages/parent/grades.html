@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نمرات و کارنامه | پنل اولیا</title>
+    <link rel="stylesheet" href="../../css/panels/parent.css">
+
+    <style>
+        .grades-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .grades-tools input,
+        .grades-tools select,
+        .grade-edit-form input {
+            padding: 10px;
+            border: 1px solid #d5dce5;
+            border-radius: 8px;
+            font-family: inherit;
+            max-width: 100%;
+        }
+
+        .grades-tools input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .grade-edit-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+
+        .grade-edit-form label {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .grade-edit-form button,
+        .grade-action {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .grade-edit-form button {
+            background: #2457a7;
+            color: white;
+        }
+
+        .grade-action {
+            background: #e8eef8;
+            color: #2457a7;
+        }
+
+        .grade-message {
+            margin-top: 12px;
+            min-height: 24px;
+        }
+
+        .grades-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .grades-table th,
+        .grades-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e5e9ef;
+        }
+
+        .grade-empty {
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .grades-tools {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .grades-tools input,
+            .grades-tools select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="parent-body">
+
+<div class="parent-layout">
+
+    <aside class="parent-sidebar">
+        <div class="parent-logo">
+            <h2>مدرسه من</h2>
+            <p>پنل مدیریت اولیا</p>
+        </div>
+
+        <nav class="parent-nav">
+            <a href="dashboard.html" class="parent-nav-link">داشبورد</a>
+            <a href="child.html" class="parent-nav-link">اطلاعات فرزند</a>
+            <a href="attendance.html" class="parent-nav-link">حضور و غیاب</a>
+            <a href="grades.html" class="parent-nav-link active">نمرات و کارنامه</a>
+            <a href="timetable.html" class="parent-nav-link">برنامه هفتگی</a>
+            <a href="assignments.html" class="parent-nav-link">تکالیف</a>
+            <a href="exams.html" class="parent-nav-link">آزمون‌ها</a>
+            <a href="announcements.html" class="parent-nav-link">اطلاعیه‌ها</a>
+            <a href="contact.html" class="parent-nav-link">ارتباط با مدرسه</a>
+        </nav>
+    </aside>
+
+    <main class="parent-main">
+
+        <header class="parent-dashboard-header">
+            <div>
+                <h1>نمرات و کارنامه</h1>
+                <p>بررسی وضعیت و عملکرد تحصیلی دانش‌آموز</p>
+            </div>
+
+            <div class="parent-profile">
+                <div class="parent-avatar">م</div>
+                <div>
+                    <strong id="parentName">مریم احمدی</strong>
+                    <p>والد دانش‌آموز</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="parent-welcome">
+            <div class="parent-welcome-text">
+                <h2>کارنامه تحصیلی <span id="studentName">آرین محمدی</span></h2>
+                <p>در این قسمت می‌توانید نمرات دروس و میانگین تحصیلی فرزندتان را مشاهده کنید.</p>
+            </div>
+            <div class="parent-welcome-icon">📚</div>
+        </section>
+
+        <section class="parent-quick">
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">⭐</span>
+                <h3>میانگین کل</h3>
+                <strong id="averageGrade">18.75</strong>
+                <p>معدل دانش‌آموز</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">🏆</span>
+                <h3>بالاترین نمره</h3>
+                <strong id="highestGrade">20</strong>
+                <p id="highestSubject">درس فارسی</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">📖</span>
+                <h3>تعداد دروس</h3>
+                <strong id="subjectCount">6 درس</strong>
+                <p>دروس ثبت‌شده</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">📈</span>
+                <h3>وضعیت تحصیلی</h3>
+                <strong id="academicStatus">خوب</strong>
+                <p>عملکرد دانش‌آموز</p>
+            </article>
+
+        </section>
+
+        <section class="parent-panel">
+
+            <div class="parent-panel-heading">
+                <h2>جدول نمرات دروس</h2>
+                <span>نیمسال اول ۱۴۰۵</span>
+            </div>
+
+            <div class="grades-tools">
+                <input
+                    type="search"
+                    id="gradeSearch"
+                    placeholder="جست‌وجوی نام درس..."
+                    aria-label="جست‌وجوی درس">
+
+                <select id="gradeFilter" aria-label="فیلتر نمرات">
+                    <option value="all">همه نمرات</option>
+                    <option value="excellent">عالی</option>
+                    <option value="good">خوب</option>
+                    <option value="average">متوسط</option>
+                    <option value="weak">نیازمند تلاش</option>
+                </select>
+            </div>
+
+            <div class="grades-table-wrapper">
+                <table class="grades-table">
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>نام درس</th>
+                            <th>نمره مستمر</th>
+                            <th>نمره پایانی</th>
+                            <th>نمره نهایی</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="gradesTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="gradesMessage" class="grade-message" role="status"></p>
+
+        </section>
+
+        <section class="parent-panel">
+            <div class="parent-panel-heading">
+                <h2>ویرایش نمرات</h2>
+            </div>
+
+            <form id="gradeEditForm" class="grade-edit-form">
+                <div>
+                    <label for="editSubject">نام درس</label>
+                    <select id="editSubject" required>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="editContinuous">نمره مستمر</label>
+                    <input
+                        type="number"
+                        id="editContinuous"
+                        min="0"
+                        max="20"
+                        step="0.25"
+                        required>
+                </div>
+
+                <div>
+                    <label for="editFinal">نمره پایانی</label>
+                    <input
+                        type="number"
+                        id="editFinal"
+                        min="0"
+                        max="20"
+                        step="0.25"
+                        required>
+                </div>
+
+                <button type="submit">ذخیره نمرات</button>
+            </form>
+
+            <p id="editGradeMessage" class="grade-message" role="status"></p>
+        </section>
+
+        <section class="parent-content-grid">
+
+            <div class="parent-panel">
+                <div class="parent-panel-heading">
+                    <h2>وضعیت کلی تحصیلی</h2>
+                </div>
+
+                <div class="grade-summary">
+                    <div class="grade-summary-circle">
+                        <strong id="summaryAverage">18.75</strong>
+                        <span>میانگین کل</span>
+                    </div>
+
+                    <p id="summaryText">
+                        عملکرد تحصیلی دانش‌آموز در نیمسال اول مطلوب است.
+                    </p>
+                </div>
+            </div>
+
+            <div class="parent-panel">
+                <div class="parent-panel-heading">
+                    <h2>توضیحات مدرسه</h2>
+                </div>
+
+                <div class="grade-teacher-note">
+                    <p>
+                        دانش‌آموز در بیشتر دروس عملکرد خوبی داشته است.
+                        پیشنهاد می‌شود برای پیشرفت بیشتر، تمرین‌های دروس
+                        ریاضی و زبان انگلیسی را با دقت بیشتری انجام دهد.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="parent-footer">
+            <p>تمام حقوق متعلق به سامانه مدیریت مدرسه است.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="../../js/parent/parent.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const defaultGrades = [
+        { subject: "ریاضی", continuous: 18, final: 20 },
+        { subject: "علوم", continuous: 17, final: 19 },
+        { subject: "فارسی", continuous: 20, final: 20 },
+        { subject: "زبان انگلیسی", continuous: 16, final: 18 },
+        { subject: "مطالعات اجتماعی", continuous: 19, final: 18 },
+        { subject: "پیام‌های آسمان", continuous: 19, final: 20 }
+    ];
+
+    const selectedChild = JSON.parse(
+        sessionStorage.getItem("selectedChild") || "null"
+    );
+
+    const studentCode = selectedChild
+        ? selectedChild.studentCode
+        : "demo";
+
+    const storageKey = "parentGrades_" + studentCode;
+
+    let grades;
+
+    try {
+        const savedGrades = localStorage.getItem(storageKey);
+        grades = savedGrades ? JSON.parse(savedGrades) : defaultGrades;
+
+        if (!Array.isArray(grades)) {
+            grades = defaultGrades;
+        }
+    } catch (error) {
+        grades = defaultGrades;
+    }
+
+    const tableBody = document.getElementById("gradesTableBody");
+    const searchInput = document.getElementById("gradeSearch");
+    const filterSelect = document.getElementById("gradeFilter");
+    const editForm = document.getElementById("gradeEditForm");
+    const subjectSelect = document.getElementById("editSubject");
+
+    function getFinalGrade(grade) {
+        return (Number(grade.continuous) + Number(grade.final)) / 2;
+    }
+
+    function getStatus(score) {
+        if (score >= 19) {
+            return { text: "عالی", className: "excellent", filter: "excellent" };
+        }
+
+        if (score >= 16) {
+            return { text: "خوب", className: "good", filter: "good" };
+        }
+
+        if (score >= 12) {
+            return { text: "متوسط", className: "average", filter: "average" };
+        }
+
+        return { text: "نیازمند تلاش", className: "weak", filter: "weak" };
+    }
+
+    function saveGrades() {
+        localStorage.setItem(storageKey, JSON.stringify(grades));
+    }
+
+    function renderSubjectOptions() {
+        const currentValue = subjectSelect.value;
+
+        subjectSelect.innerHTML = "";
+
+        grades.forEach(function (grade) {
+            const option = document.createElement("option");
+            option.value = grade.subject;
+            option.textContent = grade.subject;
+            subjectSelect.appendChild(option);
+        });
+
+        if (grades.some(function (grade) {
+            return grade.subject === currentValue;
+        })) {
+            subjectSelect.value = currentValue;
+        }
+    }
+
+    function renderGrades() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        const selectedFilter = filterSelect.value;
+
+        tableBody.innerHTML = "";
+
+        const filteredGrades = grades.filter(function (grade) {
+            const status = getStatus(getFinalGrade(grade));
+
+            const matchesSearch = grade.subject
+                .toLowerCase()
+                .includes(searchText);
+
+            const matchesFilter = selectedFilter === "all" ||
+                status.filter === selectedFilter;
+
+            return matchesSearch && matchesFilter;
+        });
+
+        if (filteredGrades.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 7;
+            cell.className = "grade-empty";
+            cell.textContent = "درسی با این مشخصات پیدا نشد.";
+
+            row.appendChild(cell);
+            tableBody.appendChild(row);
+            return;
+        }
+
+        filteredGrades.forEach(function (grade) {
+            const row = document.createElement("tr");
+            const finalGrade = getFinalGrade(grade);
+            const status = getStatus(finalGrade);
+
+            const values = [
+                grades.indexOf(grade) + 1,
+                grade.subject,
+                grade.continuous,
+                grade.final,
+                finalGrade.toFixed(2).replace(/\.00$/, ""),
+            ];
+
+            values.forEach(function (value) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const statusCell = document.createElement("td");
+            const statusSpan = document.createElement("span");
+
+            statusSpan.className = "grade-status " + status.className;
+            statusSpan.textContent = status.text;
+            statusCell.appendChild(statusSpan);
+            row.appendChild(statusCell);
+
+            const actionCell = document.createElement("td");
+            const editButton = document.createElement("button");
+
+            editButton.type = "button";
+            editButton.className = "grade-action";
+            editButton.textContent = "ویرایش";
+
+            editButton.addEventListener("click", function () {
+                subjectSelect.value = grade.subject;
+                document.getElementById("editContinuous").value =
+                    grade.continuous;
+                document.getElementById("editFinal").value =
+                    grade.final;
+
+                editForm.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            });
+
+            actionCell.appendChild(editButton);
+            row.appendChild(actionCell);
+
+            tableBody.appendChild(row);
+        });
+    }
+
+    function updateSummary() {
+        const averageElement = document.getElementById("averageGrade");
+        const highestElement = document.getElementById("highestGrade");
+        const highestSubjectElement = document.getElementById("highestSubject");
+        const countElement = document.getElementById("subjectCount");
+        const statusElement = document.getElementById("academicStatus");
+        const summaryAverage = document.getElementById("summaryAverage");
+        const summaryText = document.getElementById("summaryText");
+
+        if (grades.length === 0) {
+            averageElement.textContent = "۰";
+            highestElement.textContent = "۰";
+            highestSubjectElement.textContent = "بدون نمره";
+            countElement.textContent = "۰ درس";
+            statusElement.textContent = "ثبت نشده";
+            summaryAverage.textContent = "۰";
+            summaryText.textContent = "هنوز نمره‌ای ثبت نشده است.";
+            return;
+        }
+
+        const average = grades.reduce(function (sum, grade) {
+            return sum + getFinalGrade(grade);
+        }, 0) / grades.length;
+
+        const highest = grades.reduce(function (best, grade) {
+            return getFinalGrade(grade) > getFinalGrade(best)
+                ? grade
+                : best;
+        }, grades[0]);
+
+        let academicStatus = "نیازمند تلاش";
+
+        if (average >= 19) {
+            academicStatus = "عالی";
+        } else if (average >= 16) {
+            academicStatus = "خوب";
+        } else if (average >= 12) {
+            academicStatus = "متوسط";
+        }
+
+        averageElement.textContent = average.toFixed(2);
+        highestElement.textContent = getFinalGrade(highest).toFixed(2);
+        highestSubjectElement.textContent = "درس " + highest.subject;
+        countElement.textContent = grades.length + " درس";
+        statusElement.textContent = academicStatus;
+        summaryAverage.textContent = average.toFixed(2);
+
+        summaryText.textContent =
+            "میانگین تحصیلی دانش‌آموز " +
+            academicStatus +
+            " است.";
+    }
+
+    searchInput.addEventListener("input", renderGrades);
+    filterSelect.addEventListener("change", renderGrades);
+
+    editForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const subject = subjectSelect.value;
+        const continuous = Number(
+            document.getElementById("editContinuous").value
+        );
+        const final = Number(
+            document.getElementById("editFinal").value
+        );
+
+        const message = document.getElementById("editGradeMessage");
+
+        if (
+            !subject ||
+            !Number.isFinite(continuous) ||
+            !Number.isFinite(final) ||
+            continuous < 0 ||
+            continuous > 20 ||
+            final < 0 ||
+            final > 20
+        ) {
+            message.textContent = "لطفاً نمره‌ها را بین صفر تا ۲۰ وارد کنید.";
+            message.style.color = "red";
+            return;
+        }
+
+        const grade = grades.find(function (item) {
+            return item.subject === subject;
+        });
+
+        if (!grade) {
+            message.textContent = "درس موردنظر پیدا نشد.";
+            message.style.color = "red";
+            return;
+        }
+
+        grade.continuous = continuous;
+        grade.final = final;
+
+        saveGrades();
+        renderGrades();
+        updateSummary();
+
+        message.textContent = "نمرات با موفقیت ذخیره شدند.";
+        message.style.color = "green";
+
+        document.getElementById("gradesMessage").textContent =
+            "اطلاعات کارنامه به‌روزرسانی شد.";
+    });
+
+    renderSubjectOptions();
+    renderGrades();
+    updateSummary();
+
+});
+</script>
+
+</body>
+</html>

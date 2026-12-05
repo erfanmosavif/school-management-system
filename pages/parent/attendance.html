@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حضور و غیاب | پنل اولیا</title>
+    <link rel="stylesheet" href="../../css/panels/parent.css">
+
+    <style>
+        .attendance-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .attendance-tools input,
+        .attendance-tools select,
+        .attendance-edit-form input,
+        .attendance-edit-form select {
+            padding: 10px;
+            border: 1px solid #d5dce5;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .attendance-tools input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .attendance-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .attendance-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        .attendance-table th,
+        .attendance-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e5e9ef;
+        }
+
+        .attendance-edit-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+
+        .attendance-edit-form label {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .attendance-edit-form button,
+        .attendance-action {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .attendance-edit-form button {
+            background: #2457a7;
+            color: white;
+        }
+
+        .attendance-action {
+            background: #e8eef8;
+            color: #2457a7;
+        }
+
+        .attendance-message {
+            min-height: 24px;
+            margin-top: 12px;
+        }
+
+        .attendance-empty {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .attendance-status.present {
+            color: #16834a;
+        }
+
+        .attendance-status.absent {
+            color: #d33b3b;
+        }
+
+        .attendance-status.late {
+            color: #c17a13;
+        }
+
+        @media (max-width: 600px) {
+            .attendance-tools {
+                flex-direction: column;
+            }
+
+            .attendance-tools input,
+            .attendance-tools select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="parent-body">
+
+<div class="parent-layout">
+
+    <aside class="parent-sidebar">
+        <div class="parent-logo">
+            <h2>مدرسه من</h2>
+            <p>پنل مدیریت اولیا</p>
+        </div>
+
+        <nav class="parent-nav">
+            <a href="dashboard.html" class="parent-nav-link">داشبورد</a>
+            <a href="child.html" class="parent-nav-link">اطلاعات فرزند</a>
+            <a href="attendance.html" class="parent-nav-link active">حضور و غیاب</a>
+            <a href="grades.html" class="parent-nav-link">نمرات و کارنامه</a>
+            <a href="timetable.html" class="parent-nav-link">برنامه هفتگی</a>
+            <a href="assignments.html" class="parent-nav-link">تکالیف</a>
+            <a href="exams.html" class="parent-nav-link">آزمون‌ها</a>
+            <a href="announcements.html" class="parent-nav-link">اطلاعیه‌ها</a>
+            <a href="contact.html" class="parent-nav-link">ارتباط با مدرسه</a>
+        </nav>
+    </aside>
+
+    <main class="parent-main">
+
+        <header class="parent-dashboard-header">
+            <div>
+                <h1>حضور و غیاب</h1>
+                <p>گزارش وضعیت حضور و غیاب دانش‌آموز</p>
+            </div>
+
+            <div class="parent-profile">
+                <div class="parent-avatar">م</div>
+                <div>
+                    <strong id="parentName">مریم احمدی</strong>
+                    <p>والد دانش‌آموز</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="parent-welcome">
+            <div class="parent-welcome-text">
+                <h2>گزارش حضور و غیاب <span id="studentName">آرین محمدی</span></h2>
+                <p>در این قسمت می‌توانید وضعیت حضور، غیبت و تأخیر فرزندتان را بررسی کنید.</p>
+            </div>
+            <div class="parent-welcome-icon">📅</div>
+        </section>
+
+        <section class="parent-quick">
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">✅</span>
+                <h3>روزهای حضور</h3>
+                <strong id="presentCount">۰ روز</strong>
+                <p>در سوابق ثبت‌شده</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">❌</span>
+                <h3>روزهای غیبت</h3>
+                <strong id="absentCount">۰ روز</strong>
+                <p>در سوابق ثبت‌شده</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">⏰</span>
+                <h3>تأخیر</h3>
+                <strong id="lateCount">۰ بار</strong>
+                <p>در سوابق ثبت‌شده</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">📊</span>
+                <h3>درصد حضور</h3>
+                <strong id="attendancePercent">۰٪</strong>
+                <p>میزان حضور دانش‌آموز</p>
+            </article>
+
+        </section>
+
+        <section class="parent-panel">
+
+            <div class="parent-panel-heading">
+                <h2>جدول حضور و غیاب</h2>
+                <span>سوابق نمونه آبان ۱۴۰۵</span>
+            </div>
+
+            <div class="attendance-tools">
+                <input
+                    type="search"
+                    id="attendanceSearch"
+                    placeholder="جست‌وجو بر اساس تاریخ..."
+                    aria-label="جست‌وجوی تاریخ">
+
+                <select id="attendanceFilter" aria-label="فیلتر وضعیت">
+                    <option value="all">همه وضعیت‌ها</option>
+                    <option value="present">حاضر</option>
+                    <option value="absent">غایب</option>
+                    <option value="late">با تأخیر</option>
+                </select>
+            </div>
+
+            <div class="attendance-table-wrapper">
+                <table class="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>تاریخ</th>
+                            <th>روز هفته</th>
+                            <th>وضعیت</th>
+                            <th>توضیحات</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTableBody"></tbody>
+                </table>
+            </div>
+
+            <p id="attendanceMessage" class="attendance-message" role="status"></p>
+
+        </section>
+
+        <section class="parent-panel">
+            <div class="parent-panel-heading">
+                <h2>ویرایش وضعیت حضور و غیاب</h2>
+            </div>
+
+            <form id="attendanceEditForm" class="attendance-edit-form">
+
+                <div>
+                    <label for="editAttendanceDate">تاریخ</label>
+                    <select id="editAttendanceDate" required></select>
+                </div>
+
+                <div>
+                    <label for="editAttendanceStatus">وضعیت</label>
+                    <select id="editAttendanceStatus" required>
+                        <option value="present">حاضر</option>
+                        <option value="absent">غایب</option>
+                        <option value="late">با تأخیر</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="editAttendanceNote">توضیحات</label>
+                    <input
+                        type="text"
+                        id="editAttendanceNote"
+                        maxlength="100"
+                        placeholder="توضیحات وضعیت">
+                </div>
+
+                <button type="submit">ذخیره تغییرات</button>
+
+            </form>
+
+            <p id="editAttendanceMessage" class="attendance-message" role="status"></p>
+        </section>
+
+        <section class="parent-panel attendance-legend">
+            <h2>راهنمای وضعیت‌ها</h2>
+
+            <div class="legend-items">
+                <span><i class="legend-dot present-dot"></i> حاضر</span>
+                <span><i class="legend-dot absent-dot"></i> غایب</span>
+                <span><i class="legend-dot late-dot"></i> با تأخیر</span>
+            </div>
+        </section>
+
+        <footer class="parent-footer">
+            <p>تمام حقوق متعلق به سامانه مدیریت مدرسه است.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="../../js/parent/parent.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const defaultAttendance = [
+        {
+            date: "۱۴۰۵/۰۸/۰۱",
+            day: "شنبه",
+            status: "present",
+            note: "به‌موقع"
+        },
+        {
+            date: "۱۴۰۵/۰۸/۰۲",
+            day: "یکشنبه",
+            status: "present",
+            note: "به‌موقع"
+        },
+        {
+            date: "۱۴۰۵/۰۸/۰۳",
+            day: "دوشنبه",
+            status: "absent",
+            note: "غیبت ثبت‌شده"
+        },
+        {
+            date: "۱۴۰۵/۰۸/۰۴",
+            day: "سه‌شنبه",
+            status: "present",
+            note: "به‌موقع"
+        },
+        {
+            date: "۱۴۰۵/۰۸/۰۵",
+            day: "چهارشنبه",
+            status: "late",
+            note: "۱۵ دقیقه تأخیر"
+        },
+        {
+            date: "۱۴۰۵/۰۸/۰۶",
+            day: "پنجشنبه",
+            status: "present",
+            note: "به‌موقع"
+        },
+        {
+            date: "۱۴۰۵/۰۸/۰۷",
+            day: "شنبه",
+            status: "absent",
+            note: "غیبت ثبت‌شده"
+        }
+    ];
+
+    const selectedChild = JSON.parse(
+        sessionStorage.getItem("selectedChild") || "null"
+    );
+
+    const studentCode = selectedChild
+        ? selectedChild.studentCode
+        : "demo";
+
+    const storageKey = "parentAttendance_" + studentCode;
+
+    let attendance;
+
+    try {
+        const saved = localStorage.getItem(storageKey);
+        attendance = saved ? JSON.parse(saved) : defaultAttendance;
+
+        if (!Array.isArray(attendance)) {
+            attendance = defaultAttendance;
+        }
+    } catch (error) {
+        attendance = defaultAttendance;
+    }
+
+    const tableBody = document.getElementById("attendanceTableBody");
+    const searchInput = document.getElementById("attendanceSearch");
+    const filterSelect = document.getElementById("attendanceFilter");
+    const editForm = document.getElementById("attendanceEditForm");
+    const dateSelect = document.getElementById("editAttendanceDate");
+
+    const statusLabels = {
+        present: "حاضر",
+        absent: "غایب",
+        late: "با تأخیر"
+    };
+
+    function saveAttendance() {
+        localStorage.setItem(storageKey, JSON.stringify(attendance));
+    }
+
+    function renderDateOptions() {
+        const previousValue = dateSelect.value;
+        dateSelect.innerHTML = "";
+
+        attendance.forEach(function (item) {
+            const option = document.createElement("option");
+            option.value = item.date;
+            option.textContent = item.date;
+            dateSelect.appendChild(option);
+        });
+
+        if (attendance.some(function (item) {
+            return item.date === previousValue;
+        })) {
+            dateSelect.value = previousValue;
+        }
+    }
+
+    function renderTable() {
+        const searchText = searchInput.value.trim();
+        const selectedStatus = filterSelect.value;
+
+        tableBody.innerHTML = "";
+
+        const filtered = attendance.filter(function (item) {
+            return item.date.includes(searchText) &&
+                (selectedStatus === "all" ||
+                 item.status === selectedStatus);
+        });
+
+        if (filtered.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 6;
+            cell.className = "attendance-empty";
+            cell.textContent = "موردی پیدا نشد.";
+
+            row.appendChild(cell);
+            tableBody.appendChild(row);
+            return;
+        }
+
+        filtered.forEach(function (item) {
+            const row = document.createElement("tr");
+
+            const values = [
+                attendance.indexOf(item) + 1,
+                item.date,
+                item.day
+            ];
+
+            values.forEach(function (value) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const statusCell = document.createElement("td");
+            const statusSpan = document.createElement("span");
+
+            statusSpan.className =
+                "attendance-status " + item.status;
+            statusSpan.textContent = statusLabels[item.status];
+
+            statusCell.appendChild(statusSpan);
+            row.appendChild(statusCell);
+
+            const noteCell = document.createElement("td");
+            noteCell.textContent = item.note || "—";
+            row.appendChild(noteCell);
+
+            const actionCell = document.createElement("td");
+            const editButton = document.createElement("button");
+
+            editButton.type = "button";
+            editButton.className = "attendance-action";
+            editButton.textContent = "ویرایش";
+
+            editButton.addEventListener("click", function () {
+                dateSelect.value = item.date;
+                document.getElementById("editAttendanceStatus").value =
+                    item.status;
+                document.getElementById("editAttendanceNote").value =
+                    item.note || "";
+
+                editForm.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            });
+
+            actionCell.appendChild(editButton);
+            row.appendChild(actionCell);
+
+            tableBody.appendChild(row);
+        });
+    }
+
+    function updateSummary() {
+        const present = attendance.filter(function (item) {
+            return item.status === "present";
+        }).length;
+
+        const absent = attendance.filter(function (item) {
+            return item.status === "absent";
+        }).length;
+
+        const late = attendance.filter(function (item) {
+            return item.status === "late";
+        }).length;
+
+        const total = attendance.length;
+        const attendancePercent = total
+            ? Math.round(((present + late) / total) * 100)
+            : 0;
+
+        document.getElementById("presentCount").textContent =
+            present + " روز";
+
+        document.getElementById("absentCount").textContent =
+            absent + " روز";
+
+        document.getElementById("lateCount").textContent =
+            late + " بار";
+
+        document.getElementById("attendancePercent").textContent =
+            attendancePercent + "٪";
+    }
+
+    searchInput.addEventListener("input", renderTable);
+    filterSelect.addEventListener("change", renderTable);
+
+    editForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const selectedDate = dateSelect.value;
+        const selectedStatus =
+            document.getElementById("editAttendanceStatus").value;
+        const note =
+            document.getElementById("editAttendanceNote").value.trim();
+
+        const message =
+            document.getElementById("editAttendanceMessage");
+
+        const record = attendance.find(function (item) {
+            return item.date === selectedDate;
+        });
+
+        if (!record || !statusLabels[selectedStatus]) {
+            message.textContent = "اطلاعات واردشده معتبر نیست.";
+            message.style.color = "red";
+            return;
+        }
+
+        record.status = selectedStatus;
+        record.note = note || statusLabels[selectedStatus];
+
+        saveAttendance();
+        renderTable();
+        updateSummary();
+
+        message.textContent = "تغییرات با موفقیت ذخیره شد.";
+        message.style.color = "green";
+
+        document.getElementById("attendanceMessage").textContent =
+            "سوابق حضور و غیاب به‌روزرسانی شد.";
+    });
+
+    renderDateOptions();
+    renderTable();
+    updateSummary();
+
+});
+</script>
+
+</body>
+</html>

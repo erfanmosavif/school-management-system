@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تکالیف | پنل اولیا</title>
+    <link rel="stylesheet" href="../../css/panels/parent.css">
+
+    <style>
+        .assignment-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .assignment-tools input,
+        .assignment-tools select,
+        .assignment-edit-form input,
+        .assignment-edit-form select {
+            padding: 10px;
+            border: 1px solid #d5dbe5;
+            border-radius: 8px;
+            font-family: inherit;
+            min-width: 180px;
+        }
+
+        .assignment-tools input {
+            flex: 1;
+        }
+
+        .assignment-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .assignment-status.waiting {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .assignment-status.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .assignment-status.overdue {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .assignment-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .assignment-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .assignment-table th,
+        .assignment-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .assignment-table th {
+            background: #f5f7fb;
+        }
+
+        .assignment-edit-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: end;
+        }
+
+        .assignment-edit-form label {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .assignment-edit-form button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #2878c7;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .assignment-edit-message {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .assignment-empty {
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .assignment-tools,
+            .assignment-edit-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .assignment-tools input,
+            .assignment-tools select,
+            .assignment-edit-form input,
+            .assignment-edit-form select {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body class="parent-body">
+
+<div class="parent-layout">
+
+    <aside class="parent-sidebar">
+        <div class="parent-logo">
+            <h2>مدرسه من</h2>
+            <p>پنل مدیریت اولیا</p>
+        </div>
+
+        <nav class="parent-nav">
+            <a href="dashboard.html" class="parent-nav-link">داشبورد</a>
+            <a href="child.html" class="parent-nav-link">اطلاعات فرزند</a>
+            <a href="attendance.html" class="parent-nav-link">حضور و غیاب</a>
+            <a href="grades.html" class="parent-nav-link">نمرات و کارنامه</a>
+            <a href="timetable.html" class="parent-nav-link">برنامه هفتگی</a>
+            <a href="assignments.html" class="parent-nav-link active">تکالیف</a>
+            <a href="exams.html" class="parent-nav-link">آزمون‌ها</a>
+            <a href="announcements.html" class="parent-nav-link">اطلاعیه‌ها</a>
+            <a href="contact.html" class="parent-nav-link">ارتباط با مدرسه</a>
+        </nav>
+    </aside>
+
+    <main class="parent-main">
+
+        <header class="parent-dashboard-header">
+            <div>
+                <h1>تکالیف دانش‌آموز</h1>
+                <p>مشاهده تکالیف و زمان تحویل آن‌ها</p>
+            </div>
+
+            <div class="parent-profile">
+                <div class="parent-avatar">م</div>
+                <div>
+                    <strong id="parentName">والد دانش‌آموز</strong>
+                    <p>والد دانش‌آموز</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="parent-welcome">
+            <div class="parent-welcome-text">
+                <h2>پیگیری تکالیف <span id="studentName">دانش‌آموز</span></h2>
+                <p>در این بخش می‌توانید تکالیف ثبت‌شده توسط معلمان و وضعیت آن‌ها را مشاهده کنید.</p>
+            </div>
+            <div class="parent-welcome-icon">📝</div>
+        </section>
+
+        <section class="parent-quick">
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">📚</span>
+                <h3>کل تکالیف</h3>
+                <strong id="totalAssignments">۰</strong>
+                <p>تکالیف ثبت‌شده</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">✅</span>
+                <h3>انجام‌شده</h3>
+                <strong id="completedAssignments">۰</strong>
+                <p>تکالیف تکمیل‌شده</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">⏳</span>
+                <h3>در انتظار انجام</h3>
+                <strong id="waitingAssignments">۰</strong>
+                <p>نیازمند پیگیری</p>
+            </article>
+
+            <article class="parent-dashboard-stat-card">
+                <span class="stat-icon">⚠️</span>
+                <h3>مهلت گذشته</h3>
+                <strong id="overdueAssignments">۰</strong>
+                <p>نیازمند بررسی</p>
+            </article>
+
+        </section>
+
+        <section class="parent-panel">
+
+            <div class="parent-panel-heading">
+                <h2>فهرست تکالیف</h2>
+                <span id="studentClassInfo">اطلاعات کلاس</span>
+            </div>
+
+            <div class="assignment-tools">
+                <input
+                    type="search"
+                    id="assignmentSearch"
+                    placeholder="جست‌وجوی درس یا عنوان تکلیف...">
+
+                <select id="assignmentFilter">
+                    <option value="all">همه وضعیت‌ها</option>
+                    <option value="waiting">در انتظار</option>
+                    <option value="completed">انجام‌شده</option>
+                    <option value="overdue">مهلت گذشته</option>
+                </select>
+            </div>
+
+            <div class="assignment-table-wrapper">
+                <table class="assignment-table">
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>درس</th>
+                            <th>عنوان تکلیف</th>
+                            <th>تاریخ ثبت</th>
+                            <th>مهلت تحویل</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="assignmentsTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="parent-panel">
+            <div class="parent-panel-heading">
+                <h2>ویرایش وضعیت تکلیف</h2>
+            </div>
+
+            <form id="assignmentEditForm" class="assignment-edit-form">
+                <label>
+                    انتخاب تکلیف
+                    <select id="editAssignment" required></select>
+                </label>
+
+                <label>
+                    وضعیت جدید
+                    <select id="editAssignmentStatus" required>
+                        <option value="waiting">در انتظار</option>
+                        <option value="completed">انجام‌شده</option>
+                        <option value="overdue">مهلت گذشته</option>
+                    </select>
+                </label>
+
+                <button type="submit">ذخیره تغییرات</button>
+            </form>
+
+            <p id="assignmentEditMessage" class="assignment-edit-message" role="status"></p>
+        </section>
+
+        <section class="parent-panel assignment-note">
+            <div class="parent-panel-heading">
+                <h2>توضیحات معلم</h2>
+            </div>
+
+            <p>
+                لطفاً تکالیف مشخص‌شده را در زمان تعیین‌شده انجام دهید.
+                برای تکمیل بهتر فعالیت‌ها، توضیحات هر درس را با دقت مطالعه کنید.
+            </p>
+        </section>
+
+        <footer class="parent-footer">
+            <p>تمام حقوق متعلق به سامانه مدیریت مدرسه است.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../../js/parent/parent.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const selectedChild = JSON.parse(
+        sessionStorage.getItem("selectedChild") || "null"
+    );
+
+    const studentCode = selectedChild ? selectedChild.studentCode : "demo";
+    const storageKey = "parentAssignments_" + studentCode;
+
+    let assignments = JSON.parse(localStorage.getItem(storageKey) || "null");
+
+    const defaultAssignments = [
+        {
+            id: 1,
+            subject: "ریاضی",
+            title: "حل تمرین صفحه ۴۵",
+            startDate: "۱۴۰۵/۰۸/۲۰",
+            dueDate: "۱۴۰۵/۰۸/۲۷",
+            status: "waiting"
+        },
+        {
+            id: 2,
+            subject: "علوم",
+            title: "تحقیق درباره انرژی",
+            startDate: "۱۴۰۵/۰۸/۱۹",
+            dueDate: "۱۴۰۵/۰۸/۲۵",
+            status: "completed"
+        },
+        {
+            id: 3,
+            subject: "فارسی",
+            title: "خلاصه درس پنجم",
+            startDate: "۱۴۰۵/۰۸/۱۸",
+            dueDate: "۱۴۰۵/۰۸/۲۴",
+            status: "completed"
+        },
+        {
+            id: 4,
+            subject: "زبان انگلیسی",
+            title: "تمرین لغات درس سوم",
+            startDate: "۱۴۰۵/۰۸/۲۲",
+            dueDate: "۱۴۰۵/۰۸/۲۶",
+            status: "waiting"
+        },
+        {
+            id: 5,
+            subject: "مطالعات",
+            title: "پاسخ به پرسش‌های کتاب",
+            startDate: "۱۴۰۵/۰۸/۱۵",
+            dueDate: "۱۴۰۵/۰۸/۲۰",
+            status: "overdue"
+        },
+        {
+            id: 6,
+            subject: "علوم",
+            title: "انجام فعالیت کتاب",
+            startDate: "۱۴۰۵/۰۸/۲۳",
+            dueDate: "۱۴۰۵/۰۸/۲۹",
+            status: "waiting"
+        }
+    ];
+
+    if (!Array.isArray(assignments)) {
+        assignments = defaultAssignments;
+        saveAssignments();
+    }
+
+    const tableBody = document.getElementById("assignmentsTableBody");
+    const searchInput = document.getElementById("assignmentSearch");
+    const filterSelect = document.getElementById("assignmentFilter");
+    const editSelect = document.getElementById("editAssignment");
+    const editForm = document.getElementById("assignmentEditForm");
+    const message = document.getElementById("assignmentEditMessage");
+
+    const statusLabels = {
+        waiting: "در انتظار",
+        completed: "انجام‌شده",
+        overdue: "مهلت گذشته"
+    };
+
+    function saveAssignments() {
+        localStorage.setItem(storageKey, JSON.stringify(assignments));
+    }
+
+    function updateStats() {
+        document.getElementById("totalAssignments").textContent = assignments.length;
+        document.getElementById("completedAssignments").textContent =
+            assignments.filter(item => item.status === "completed").length;
+        document.getElementById("waitingAssignments").textContent =
+            assignments.filter(item => item.status === "waiting").length;
+        document.getElementById("overdueAssignments").textContent =
+            assignments.filter(item => item.status === "overdue").length;
+    }
+
+    function updateEditOptions() {
+        const previousValue = editSelect.value;
+
+        editSelect.innerHTML = "";
+
+        assignments.forEach(function (item) {
+            const option = document.createElement("option");
+            option.value = item.id;
+            option.textContent = item.subject + " - " + item.title;
+            editSelect.appendChild(option);
+        });
+
+        if (assignments.some(item => String(item.id) === previousValue)) {
+            editSelect.value = previousValue;
+        }
+    }
+
+    function renderAssignments() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        const selectedStatus = filterSelect.value;
+
+        const filtered = assignments.filter(function (item) {
+            const matchesSearch =
+                item.subject.toLowerCase().includes(searchText) ||
+                item.title.toLowerCase().includes(searchText);
+
+            const matchesStatus =
+                selectedStatus === "all" || item.status === selectedStatus;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        tableBody.innerHTML = "";
+
+        if (filtered.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 7;
+            cell.className = "assignment-empty";
+            cell.textContent = "تکلیفی با این مشخصات پیدا نشد.";
+            row.appendChild(cell);
+            tableBody.appendChild(row);
+            return;
+        }
+
+        filtered.forEach(function (item, index) {
+            const row = document.createElement("tr");
+
+            const values = [
+                index + 1,
+                item.subject,
+                item.title,
+                item.startDate,
+                item.dueDate
+            ];
+
+            values.forEach(function (value) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const statusCell = document.createElement("td");
+            const statusSpan = document.createElement("span");
+            statusSpan.className = "assignment-status " + item.status;
+            statusSpan.textContent = statusLabels[item.status] || "نامشخص";
+            statusCell.appendChild(statusSpan);
+            row.appendChild(statusCell);
+
+            const actionCell = document.createElement("td");
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.textContent = "ویرایش وضعیت";
+            editButton.style.cssText =
+                "padding:7px 12px;border:0;border-radius:6px;background:#2878c7;color:white;cursor:pointer;font-family:inherit;";
+
+            editButton.addEventListener("click", function () {
+                editSelect.value = item.id;
+                document.getElementById("editAssignmentStatus").value = item.status;
+                editForm.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+
+            actionCell.appendChild(editButton);
+            row.appendChild(actionCell);
+
+            tableBody.appendChild(row);
+        });
+    }
+
+    editForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const selectedId = Number(editSelect.value);
+        const newStatus = document.getElementById("editAssignmentStatus").value;
+
+        const assignment = assignments.find(item => item.id === selectedId);
+
+        if (!assignment) {
+            message.textContent = "لطفاً یک تکلیف معتبر انتخاب کنید.";
+            message.style.color = "red";
+            return;
+        }
+
+        assignment.status = newStatus;
+
+        saveAssignments();
+        updateStats();
+        updateEditOptions();
+        renderAssignments();
+
+        message.textContent = "وضعیت تکلیف با موفقیت ذخیره شد.";
+        message.style.color = "green";
+    });
+
+    searchInput.addEventListener("input", renderAssignments);
+    filterSelect.addEventListener("change", renderAssignments);
+
+    if (selectedChild) {
+        const nameElement = document.getElementById("studentName");
+        const classElement = document.getElementById("studentClassInfo");
+
+        if (nameElement) {
+            nameElement.textContent = selectedChild.name;
+        }
+
+        if (classElement) {
+            classElement.textContent =
+                selectedChild.name + " | " + selectedChild.className;
+        }
+    }
+
+    updateStats();
+    updateEditOptions();
+    renderAssignments();
+
+});
+</script>
+
+</body>
+</html>

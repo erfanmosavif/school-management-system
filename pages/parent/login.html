@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود والدین</title>
+    <link rel="stylesheet" href="../../css/panels/parent.css">
+</head>
+<body class="parent-body">
+
+    <main class="login-container">
+        <form id="loginForm" class="login-form">
+            <h1>ورود به پنل اولیا</h1>
+            <p>برای ورود، اطلاعات خود را وارد کنید.</p>
+
+            <label for="nationalCode">شماره ملی والد</label>
+            <input
+                type="text"
+                id="nationalCode"
+                maxlength="10"
+                inputmode="numeric"
+                required
+                placeholder="شماره ملی">
+
+            <label for="studentCode">کد دانش‌آموزی فرزند</label>
+            <input
+                type="text"
+                id="studentCode"
+                required
+                placeholder="کد دانش‌آموزی">
+
+            <p id="loginMessage" role="alert"></p>
+
+            <button type="submit">ورود</button>
+        </form>
+    </main>
+
+    <script src="../../js/parent/parent.js"></script>
+</body>
+</html>

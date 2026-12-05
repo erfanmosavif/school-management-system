@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد اولیا | سامانه مدیریت مدرسه</title>
+    <link rel="stylesheet" href="../../css/panels/parent.css">
+</head>
+<body class="parent-body">
+
+    <div class="parent-layout">
+
+        <aside class="parent-sidebar">
+            <div class="parent-logo">
+                <h2>مدرسه من</h2>
+                <p>پنل مدیریت اولیا</p>
+            </div>
+
+            <nav class="parent-nav">
+                <a href="dashboard.html" class="parent-nav-link active">داشبورد</a>
+                <a href="child.html" class="parent-nav-link">اطلاعات فرزند</a>
+                <a href="attendance.html" class="parent-nav-link">حضور و غیاب</a>
+                <a href="grades.html" class="parent-nav-link">نمرات و کارنامه</a>
+                <a href="timetable.html" class="parent-nav-link">برنامه هفتگی</a>
+                <a href="assignments.html" class="parent-nav-link">تکالیف</a>
+                <a href="exams.html" class="parent-nav-link">آزمون‌ها</a>
+                <a href="announcements.html" class="parent-nav-link">اطلاعیه‌ها</a>
+                <a href="contact.html" class="parent-nav-link">ارتباط با مدرسه</a>
+            </nav>
+        </aside>
+
+        <main class="parent-main">
+
+            <header class="parent-dashboard-header">
+                <div>
+                    <h1>سلام، خوش آمدید!</h1>
+                    <p>به پنل اختصاصی اولیا خوش آمدید.</p>
+                </div>
+
+                <div class="parent-profile">
+                    <div class="parent-avatar">م</div>
+                    <div>
+                        <strong id="parentName">مریم احمدی</strong>
+                        <p>والد دانش‌آموز</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="parent-welcome">
+                <div class="parent-welcome-text">
+                    <h2>از وضعیت تحصیلی فرزندتان باخبر باشید!</h2>
+                    <p>
+                        در این پنل می‌توانید نمرات، تکالیف،
+                        حضور و غیاب و اطلاعیه‌های مدرسه را مشاهده کنید.
+                    </p>
+                </div>
+                <div class="parent-welcome-icon">🎓</div>
+            </section>
+
+            <section class="parent-quick">
+                <article class="parent-dashboard-stat-card">
+                    <span class="stat-icon">📚</span>
+                    <h3>میانگین نمرات</h3>
+                    <strong>۱۸.۷۵</strong>
+                    <p>عملکرد تحصیلی</p>
+                </article>
+
+                <article class="parent-dashboard-stat-card">
+                    <span class="stat-icon">📅</span>
+                    <h3>روزهای حضور</h3>
+                    <strong>۲۲ روز</strong>
+                    <p>در ماه جاری</p>
+                </article>
+
+                <article class="parent-dashboard-stat-card">
+                    <span class="stat-icon">📝</span>
+                    <h3>تکالیف باقی‌مانده</h3>
+                    <strong>۳ مورد</strong>
+                    <p>نیازمند بررسی</p>
+                </article>
+
+                <article class="parent-dashboard-stat-card">
+                    <span class="stat-icon">📢</span>
+                    <h3>اطلاعیه‌های جدید</h3>
+                    <strong>۵ مورد</strong>
+                    <p>منتشرشده توسط مدرسه</p>
+                </article>
+            </section>
+
+            <section class="parent-content-grid">
+
+                <div class="parent-panel">
+                    <div class="parent-panel-heading">
+                        <h2>آخرین اطلاعیه‌ها</h2>
+                        <a href="announcements.html">مشاهده همه</a>
+                    </div>
+
+                    <div class="parent-announcement">
+                        <span class="announcement-mark"></span>
+                        <div>
+                            <h3>برگزاری جلسه اولیا و مربیان</h3>
+                            <p>جلسه روز دوشنبه ساعت ۱۰ صبح برگزار می‌شود.</p>
+                            <small>۱۴۰۵/۰۹/۰۵</small>
+                        </div>
+                    </div>
+
+                    <div class="parent-announcement">
+                        <span class="announcement-mark"></span>
+                        <div>
+                            <h3>برنامه امتحانات</h3>
+                            <p>برنامه امتحانات ماهانه در سامانه قرار گرفت.</p>
+                            <small>۱۴۰۵/۰۹/۰۳</small>
+                        </div>
+                    </div>
+
+                    <div class="parent-announcement">
+                        <span class="announcement-mark"></span>
+                        <div>
+                            <h3>تغییر ساعت کلاس‌ها</h3>
+                            <p>ساعت شروع کلاس‌ها از هفته آینده تغییر می‌کند.</p>
+                            <small>۱۴۰۵/۰۹/۰۱</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="parent-panel">
+                    <div class="parent-panel-heading">
+                        <h2>اطلاعات دانش‌آموز</h2>
+                        <a href="child.html">جزئیات</a>
+                    </div>
+
+                    <div class="student-profile">
+                        <div class="student-avatar">👩🏻‍🎓</div>
+                        <h3 id="studentName">آرین محمدی</h3>
+                        <p><span id="studentGrade">پایه هشتم</span> | <span id="studentClass">کلاس ۸/۲</span></p>
+                    </div>
+
+                    <div class="student-details">
+                        <div>
+                            <span>نام مدرسه</span>
+                            <strong>مدرسه نمونه</strong>
+                        </div>
+                        <div>
+                            <span>شماره دانش‌آموزی</span>
+                            <strong id="studentCode">۱۲۳۴۵</strong>
+                        </div>
+                        <div>
+                            <span>وضعیت تحصیلی</span>
+                            <strong class="status-good">فعال</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="parent-panel">
+                    <div class="parent-panel-heading">
+                        <h2>عملکرد تحصیلی</h2>
+                        <a href="grades.html">کارنامه</a>
+                    </div>
+
+                    <div class="grade-item">
+                        <div class="grade-info">
+                            <span>ریاضی</span>
+                            <strong>۱۹</strong>
+                        </div>
+                        <div class="grade-progress">
+                            <span style="width: 95%;"></span>
+                        </div>
+                    </div>
+
+                    <div class="grade-item">
+                        <div class="grade-info">
+                            <span>علوم</span>
+                            <strong>۱۸</strong>
+                        </div>
+                        <div class="grade-progress">
+                            <span style="width: 90%;"></span>
+                        </div>
+                    </div>
+
+                    <div class="grade-item">
+                        <div class="grade-info">
+                            <span>فارسی</span>
+                            <strong>۲۰</strong>
+                        </div>
+                        <div class="grade-progress">
+                            <span style="width: 100%;"></span>
+                        </div>
+                    </div>
+
+                    <div class="grade-item">
+                        <div class="grade-info">
+                            <span>زبان انگلیسی</span>
+                            <strong>۱۷</strong>
+                        </div>
+                        <div class="grade-progress">
+                            <span style="width: 85%;"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="parent-panel">
+                    <div class="parent-panel-heading">
+                        <h2>وضعیت مالی</h2>
+                    </div>
+
+                    <div class="payment-box">
+                        <span>شهریه پرداخت‌نشده</span>
+                        <strong>۲,۵۰۰,۰۰۰ تومان</strong>
+                        <p>وضعیت: در انتظار پرداخت</p>
+                    </div>
+
+                    <a href="contact.html" class="parent-action-link">
+                        ارتباط با مدرسه
+                    </a>
+                    <button id="logoutButton" type="button">خروج از حساب</button>
+                </div>
+
+            </section>
+
+            <footer class="parent-footer">
+                <p>تمام حقوق متعلق به سامانه مدیریت مدرسه است.</p>
+            </footer>
+
+        </main>
+    </div>
+    <script src="../../js/parent/parent.js"></script>
+</body>
+</html>
