@@ -12,7 +12,10 @@ window.SchoolMenus = {
         { title: "کلاس‌ها", icon: "school", url: "classes.html" },
         { title: "برنامه درسی", icon: "book-open", url: "curriculum.html" },
         { title: "اطلاعیه‌ها", icon: "bell", url: "announcements.html" },
-        { title: "پروفایل مدرسه", icon: "building-2", url: "school-profile.html" }
+        { title: "پروفایل مدرسه", icon: "building-2", url: "school-profile.html" },
+
+        // بازگشت به صفحه انتخاب پنل‌ها
+        { title: "بازگشت به صفحه اصلی", icon: "house", url: "../../index.html" }
     ],
 
     student: [

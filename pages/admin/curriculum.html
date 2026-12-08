@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -16,7 +15,7 @@
             --orange: #FF5722;
             --muted: #84919B;
             --border: #E9EDF0;
-            --shadow: 0 8px 28px rgba(23,55,70,.06);
+            --shadow: 0 8px 28px rgba(23,55,70,.04);
         }
 
         * { box-sizing: border-box; }
@@ -25,11 +24,13 @@
             background: #F6F7F9;
             color: var(--charcoal);
             font-family: "Vazirmatn", sans-serif;
+            margin: 0;
         }
 
         .curriculum-page {
             max-width: 1500px;
             margin: auto;
+            padding: 10px;
         }
 
         .page-heading {
@@ -39,6 +40,7 @@
             gap: 15px;
             flex-wrap: wrap;
             margin-bottom: 25px;
+            animation: fadeIn 0.5s ease-out;
         }
 
         .page-heading h1 {
@@ -46,7 +48,12 @@
             font-size: 25px;
             font-weight: 900;
             margin: 0 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
+
+        .page-heading h1 svg { width: 28px; height: 28px; }
 
         .page-heading p {
             color: var(--muted);
@@ -59,20 +66,26 @@
             border-radius: 12px;
             background: var(--orange);
             color: white;
-            padding: 12px 19px;
+            padding: 12px 20px;
             font-family: inherit;
             font-weight: 800;
             font-size: 13px;
             cursor: pointer;
-            box-shadow: 0 6px 15px rgba(255,87,34,.18);
-            transition: .25s;
+            box-shadow: 0 6px 15px rgba(255,87,34,.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
+
+        .primary-btn svg { width: 18px; height: 18px; }
 
         .primary-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 9px 20px rgba(255,87,34,.25);
+            box-shadow: 0 9px 25px rgba(255,87,34,.3);
         }
 
+        /* Stats */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4,1fr);
@@ -83,13 +96,36 @@
         .stat-card {
             background: white;
             border: 1px solid var(--border);
-            border-radius: 17px;
+            border-radius: 18px;
             padding: 20px;
             box-shadow: var(--shadow);
-            transition: .25s;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: slideUp 0.5s ease-out both;
         }
 
-        .stat-card:hover { transform: translateY(-4px); }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; left: 0;
+            height: 3px;
+        }
+
+        .stat-card:nth-child(1)::before { background: linear-gradient(90deg, #36718A, #5A9EB5); }
+        .stat-card:nth-child(2)::before { background: linear-gradient(90deg, #4C9993, #76ABAE); }
+        .stat-card:nth-child(3)::before { background: linear-gradient(90deg, #FF5722, #FF8A65); }
+        .stat-card:nth-child(4)::before { background: linear-gradient(90deg, #8270B8, #A595D6); }
+
+        .stat-card:nth-child(1) { animation-delay: 0.05s; }
+        .stat-card:nth-child(2) { animation-delay: 0.1s; }
+        .stat-card:nth-child(3) { animation-delay: 0.15s; }
+        .stat-card:nth-child(4) { animation-delay: 0.2s; }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(23,55,70,.08);
+        }
 
         .stat-top {
             display: flex;
@@ -101,34 +137,52 @@
         .stat-label {
             color: var(--muted);
             font-size: 12px;
+            font-weight: 600;
         }
 
         .stat-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 13px;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
             display: grid;
             place-items: center;
-            font-size: 21px;
+            transition: transform 0.3s ease;
         }
 
-        .blue { background: #E8F2F6; }
-        .green { background: #E5F3F1; }
-        .orange { background: #FFF0E9; }
-        .purple { background: #F0EDFA; }
+        .stat-card:hover .stat-icon { transform: scale(1.1) rotate(-6deg); }
+
+        .stat-icon svg { width: 22px; height: 22px; }
+
+        .blue { background: #E8F2F6; color: #36718A; }
+        .green { background: #E5F3F1; color: #4C9993; }
+        .orange { background: #FFF0E9; color: var(--orange); }
+        .purple { background: #F0EDFA; color: #8270B8; }
 
         .stat-number {
-            font-size: 27px;
+            font-size: 28px;
             font-weight: 900;
             color: var(--navy);
+            letter-spacing: -0.5px;
         }
 
         .stat-note {
-            font-size: 10px;
+            font-size: 11px;
             color: var(--muted);
-            margin-top: 6px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
+        .stat-note::before {
+            content: '';
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--teal);
+            flex-shrink: 0;
+        }
+
+        /* Panels */
         .panel-card {
             background: white;
             border: 1px solid var(--border);
@@ -136,6 +190,8 @@
             padding: 22px;
             box-shadow: var(--shadow);
             margin-bottom: 22px;
+            animation: slideUp 0.6s ease-out both;
+            animation-delay: 0.25s;
         }
 
         .section-heading {
@@ -145,6 +201,8 @@
             gap: 12px;
             flex-wrap: wrap;
             margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #E5E9EC;
         }
 
         .section-heading h2 {
@@ -152,7 +210,12 @@
             color: var(--navy);
             font-weight: 900;
             margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
+
+        .section-heading h2 svg { width: 20px; height: 20px; }
 
         .section-heading p {
             color: var(--muted);
@@ -160,11 +223,26 @@
             margin: 6px 0 0;
         }
 
+        .week-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #3F7A80;
+            background: #EAF3F4;
+            border: 1px solid #D9EAEC;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .week-label svg { width: 14px; height: 14px; }
+
         .filters {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .filter-select {
@@ -173,32 +251,27 @@
             border: 1px solid var(--border);
             background: #FAFBFC;
             border-radius: 11px;
-            padding: 12px;
+            padding: 12px 14px;
             color: var(--charcoal);
             font-family: inherit;
             font-size: 12px;
             outline: none;
+            transition: all 0.2s ease;
         }
 
         .filter-select:focus {
             border-color: var(--teal);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(118,171,174,.12);
         }
 
-        .week-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--navy);
-            font-size: 12px;
-            font-weight: 800;
-            margin-bottom: 14px;
-        }
-
+        /* Table */
         .schedule-wrapper {
             overflow-x: auto;
             width: 100%;
             border: 1px solid var(--border);
             border-radius: 14px;
+            background: white;
         }
 
         .schedule {
@@ -209,13 +282,17 @@
         }
 
         .schedule th {
-            background: #F2F6F7;
+            background: linear-gradient(180deg, #F2F6F7, #E8EFF1);
             color: var(--navy);
             font-size: 12px;
+            font-weight: 800;
             padding: 17px 10px;
             border-bottom: 1px solid var(--border);
             text-align: center;
         }
+
+        .schedule th:first-child { border-top-right-radius: 13px; }
+        .schedule th:last-child { border-top-left-radius: 13px; }
 
         .schedule td {
             padding: 9px;
@@ -223,9 +300,11 @@
             border-left: 1px solid #F0F2F4;
             text-align: center;
             min-width: 125px;
+            transition: background 0.2s;
         }
 
         .schedule tr:last-child td { border-bottom: 0; }
+        .schedule tbody tr:hover td { background: #FAFCFC; }
 
         .time-cell {
             background: #FAFBFC;
@@ -240,16 +319,24 @@
             color: var(--muted);
             font-size: 10px;
             margin-top: 5px;
+            font-weight: 500;
         }
 
         .lesson {
-            border-radius: 10px;
+            border-radius: 11px;
             padding: 10px 6px;
             min-height: 62px;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 5px;
+            gap: 4px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: default;
+        }
+
+        .lesson:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 14px rgba(48,56,65,.1);
         }
 
         .lesson strong {
@@ -280,6 +367,8 @@
             gap: 16px;
             flex-wrap: wrap;
             margin-top: 17px;
+            padding-top: 14px;
+            border-top: 1px dashed #E5E9EC;
         }
 
         .legend-item {
@@ -288,19 +377,25 @@
             gap: 7px;
             font-size: 10px;
             color: var(--muted);
+            font-weight: 600;
         }
 
         .legend-dot {
-            width: 9px;
-            height: 9px;
+            width: 10px;
+            height: 10px;
             border-radius: 3px;
         }
 
+        /* Bottom grid */
         .bottom-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
+            animation: slideUp 0.7s ease-out both;
+            animation-delay: 0.35s;
         }
+
+        .bottom-grid .panel-card { margin-bottom: 0; }
 
         .subject-list {
             display: grid;
@@ -311,31 +406,42 @@
         .subject-item {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             padding: 13px;
             background: #FAFBFC;
             border: 1px solid #F0F2F4;
             border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .subject-item:hover {
+            background: white;
+            border-color: var(--teal);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(118,171,174,.12);
         }
 
         .subject-icon {
-            width: 37px;
-            height: 37px;
+            width: 40px;
+            height: 40px;
             border-radius: 11px;
             display: grid;
             place-items: center;
-            font-size: 17px;
+            flex-shrink: 0;
         }
+
+        .subject-icon svg { width: 20px; height: 20px; }
 
         .subject-item strong {
             display: block;
-            font-size: 11px;
+            font-size: 12px;
             color: var(--navy);
+            font-weight: 800;
         }
 
         .subject-item small {
             color: var(--muted);
-            font-size: 9px;
+            font-size: 10px;
             display: block;
             margin-top: 4px;
         }
@@ -344,28 +450,34 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 13px 0;
-            border-bottom: 1px solid #F0F2F4;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 4px 0;
+            transition: background 0.2s ease;
         }
 
-        .teacher-row:last-child { border-bottom: 0; }
+        .teacher-row:hover { background: #FAFCFC; }
 
         .teacher-avatar {
-            width: 39px;
-            height: 39px;
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
             display: grid;
             place-items: center;
-            background: #E8F2F6;
-            font-size: 18px;
+            background: linear-gradient(135deg, #E8F2F6, #D9EAF0);
+            color: #36718A;
+            flex-shrink: 0;
         }
+
+        .teacher-avatar svg { width: 22px; height: 22px; }
 
         .teacher-info { flex: 1; }
 
         .teacher-info strong {
             display: block;
             color: var(--navy);
-            font-size: 11px;
+            font-size: 12px;
+            font-weight: 800;
         }
 
         .teacher-info small {
@@ -379,18 +491,43 @@
             font-size: 11px;
             font-weight: 900;
             color: var(--teal);
+            background: #EAF3F4;
+            padding: 4px 10px;
+            border-radius: 20px;
         }
 
         .schedule-note {
-            background: #F0F6F6;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: linear-gradient(135deg, #F0F6F6, #E6F1F2);
+            border: 1px solid #D9E9EA;
             border-radius: 12px;
-            padding: 15px;
+            padding: 14px 15px;
             color: #52777A;
             font-size: 11px;
-            line-height: 2;
-            margin-top: 18px;
+            line-height: 1.9;
+            margin-top: 16px;
         }
 
+        .schedule-note svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: var(--teal);
+        }
+
+        .schedule-note strong { color: #3F6B6E; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
         @media(max-width:1050px) {
             .stats-grid { grid-template-columns: repeat(2,1fr); }
         }
@@ -398,7 +535,7 @@
         @media(max-width:700px) {
             .bottom-grid { grid-template-columns: 1fr; }
             .page-heading h1 { font-size: 21px; }
-            .primary-btn { width: 100%; }
+            .primary-btn { width: 100%; justify-content: center; }
             .panel-card { padding: 15px; }
         }
 
@@ -415,10 +552,21 @@
 
         <div class="page-heading">
             <div>
-                <h1>برنامه درسی 📚</h1>
+                <h1>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                    برنامه درسی
+                </h1>
                 <p>مدیریت برنامه هفتگی، زنگ‌های آموزشی و زمان‌بندی کلاس‌ها</p>
             </div>
-            <button class="primary-btn">＋ تنظیم برنامه جدید</button>
+            <button class="primary-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                تنظیم برنامه جدید
+            </button>
         </div>
 
         <section class="stats-grid">
@@ -426,7 +574,12 @@
             <div class="stat-card">
                 <div class="stat-top">
                     <span class="stat-label">تعداد دروس</span>
-                    <div class="stat-icon blue">📚</div>
+                    <div class="stat-icon blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                    </div>
                 </div>
                 <div class="stat-number">۱۸</div>
                 <div class="stat-note">دروس تعریف‌شده در مدرسه</div>
@@ -435,7 +588,12 @@
             <div class="stat-card">
                 <div class="stat-top">
                     <span class="stat-label">ساعات آموزشی هفتگی</span>
-                    <div class="stat-icon green">⏰</div>
+                    <div class="stat-icon green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
                 </div>
                 <div class="stat-number">۳۰</div>
                 <div class="stat-note">ساعت برنامه‌ریزی‌شده</div>
@@ -444,7 +602,12 @@
             <div class="stat-card">
                 <div class="stat-top">
                     <span class="stat-label">معلمان آموزشی</span>
-                    <div class="stat-icon orange">👨‍🏫</div>
+                    <div class="stat-icon orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
                 </div>
                 <div class="stat-number">۳۶</div>
                 <div class="stat-note">معلمان دارای برنامه تدریس</div>
@@ -453,7 +616,12 @@
             <div class="stat-card">
                 <div class="stat-top">
                     <span class="stat-label">کلاس‌های برنامه‌ریزی‌شده</span>
-                    <div class="stat-icon purple">🏫</div>
+                    <div class="stat-icon purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                            <path d="M9 21v-5h6v5"/>
+                        </svg>
+                    </div>
                 </div>
                 <div class="stat-number">۲۴</div>
                 <div class="stat-note">کلاس‌های دارای برنامه هفتگی</div>
@@ -465,10 +633,22 @@
 
             <div class="section-heading">
                 <div>
-                    <h2>📅 برنامه هفتگی کلاس‌ها</h2>
+                    <h2>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+                        برنامه هفتگی کلاس‌ها
+                    </h2>
                     <p>برنامه نمونه برای نمایش زمان‌بندی دروس</p>
                 </div>
-                <span class="week-label">سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span>
+                <span class="week-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                    سال تحصیلی ۱۴۰۵ - ۱۴۰۶
+                </span>
             </div>
 
             <div class="filters">
@@ -492,8 +672,6 @@
                     <option>نیمسال دوم</option>
                 </select>
             </div>
-
-            <div class="week-label">🗓 جدول زمان‌بندی هفتگی</div>
 
             <div class="schedule-wrapper">
                 <table class="schedule">
@@ -572,7 +750,13 @@
             <div class="panel-card">
                 <div class="section-heading">
                     <div>
-                        <h2>📖 دروس مدرسه</h2>
+                        <h2>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                            دروس مدرسه
+                        </h2>
                         <p>فهرست درس‌های اصلی و ساعات هفتگی</p>
                     </div>
                 </div>
@@ -580,32 +764,60 @@
                 <div class="subject-list">
 
                     <div class="subject-item">
-                        <div class="subject-icon blue">➗</div>
+                        <div class="subject-icon" style="background:#E8F1F8; color:#376B91;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5v14M7 5l10 14M17 5 7 19"/>
+                            </svg>
+                        </div>
                         <div><strong>ریاضی</strong><small>۴ ساعت در هفته</small></div>
                     </div>
 
                     <div class="subject-item">
-                        <div class="subject-icon green">🔬</div>
+                        <div class="subject-icon" style="background:#E6F3EE; color:#39816B;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 3h6M10 3v6.5L5.5 18a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 9.5V3"/>
+                                <path d="M8 14h8"/>
+                            </svg>
+                        </div>
                         <div><strong>علوم</strong><small>۳ ساعت در هفته</small></div>
                     </div>
 
                     <div class="subject-item">
-                        <div class="subject-icon orange">📕</div>
+                        <div class="subject-icon" style="background:#FFF0E7; color:#C66C3F;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </div>
                         <div><strong>فارسی</strong><small>۳ ساعت در هفته</small></div>
                     </div>
 
                     <div class="subject-item">
-                        <div class="subject-icon purple">🌐</div>
+                        <div class="subject-icon" style="background:#F0ECFA; color:#7964A9;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
                         <div><strong>زبان انگلیسی</strong><small>۲ ساعت در هفته</small></div>
                     </div>
 
                     <div class="subject-item">
-                        <div class="subject-icon blue">🏛️</div>
+                        <div class="subject-icon" style="background:#F9F0DE; color:#A37A31;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M2 9h20L12 2 2 9z"/>
+                            </svg>
+                        </div>
                         <div><strong>مطالعات اجتماعی</strong><small>۲ ساعت در هفته</small></div>
                     </div>
 
                     <div class="subject-item">
-                        <div class="subject-icon green">⚽</div>
+                        <div class="subject-icon" style="background:#FBEAEC; color:#BB6876;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 2v20M2 12h20"/>
+                            </svg>
+                        </div>
                         <div><strong>ورزش</strong><small>۲ ساعت در هفته</small></div>
                     </div>
 
@@ -615,38 +827,70 @@
             <div class="panel-card">
                 <div class="section-heading">
                     <div>
-                        <h2>👨‍🏫 معلمان برنامه هفتگی</h2>
+                        <h2>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            معلمان برنامه هفتگی
+                        </h2>
                         <p>نمونه معلمان اختصاص‌یافته به کلاس</p>
                     </div>
                 </div>
 
                 <div class="teacher-row">
-                    <div class="teacher-avatar">👨🏻‍🏫</div>
+                    <div class="teacher-avatar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
                     <div class="teacher-info"><strong>علی محمدی</strong><small>دبیر ریاضی</small></div>
                     <div class="teacher-count">۴ زنگ</div>
                 </div>
 
                 <div class="teacher-row">
-                    <div class="teacher-avatar">👩🏻‍🏫</div>
+                    <div class="teacher-avatar" style="background:linear-gradient(135deg, #FFF0E7, #FADDD6); color:#C66C3F;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
                     <div class="teacher-info"><strong>مریم رضایی</strong><small>دبیر فارسی</small></div>
                     <div class="teacher-count">۳ زنگ</div>
                 </div>
 
                 <div class="teacher-row">
-                    <div class="teacher-avatar">👩🏻‍🏫</div>
+                    <div class="teacher-avatar" style="background:linear-gradient(135deg, #E6F3EE, #D1EAE0); color:#39816B;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
                     <div class="teacher-info"><strong>سارا کریمی</strong><small>دبیر علوم</small></div>
                     <div class="teacher-count">۳ زنگ</div>
                 </div>
 
                 <div class="teacher-row">
-                    <div class="teacher-avatar">👨🏻‍🏫</div>
+                    <div class="teacher-avatar" style="background:linear-gradient(135deg, #F0ECFA, #E0D9F2); color:#7964A9;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
                     <div class="teacher-info"><strong>رضا احمدی</strong><small>دبیر زبان انگلیسی</small></div>
                     <div class="teacher-count">۲ زنگ</div>
                 </div>
 
                 <div class="schedule-note">
-                    💡 <strong>نکته مدیریتی:</strong>
-                    برنامه‌های نمایش داده‌شده نمونه هستند. برای نهایی‌سازی برنامه هفتگی، زمان حضور معلمان و ظرفیت کلاس‌ها باید بررسی شود.
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                    <div>
+                        <strong>نکته مدیریتی:</strong>
+                        برنامه‌های نمایش داده‌شده نمونه هستند. برای نهایی‌سازی برنامه هفتگی، زمان حضور معلمان و ظرفیت کلاس‌ها باید بررسی شود.
+                    </div>
                 </div>
             </div>
 
